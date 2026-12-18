@@ -1,0 +1,2924 @@
+{
+  "version": 1,
+  "system": "5-1",
+  "phase": "defense",
+  "kind": "example",
+  "rotations": {
+    "P1": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    },
+    "P2": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    },
+    "P3": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    },
+    "P4": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.3},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.25},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.3},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.25},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.8},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.75},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    },
+    "P5": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    },
+    "P6": {
+      "OUTSIDE_4": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "MIDDLE_FRONT": {"x":6.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":5.66,"y":0},{"x":7.24,"y":0},{"x":7.24,"y":1.8},{"x":5.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "MIDDLE_FRONT": {"x":5.55,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.76,"y":0},{"x":6.34,"y":0},{"x":6.34,"y":1.8},{"x":4.76,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":8.05,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.45,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":7.26,"y":0},{"x":8.84,"y":0},{"x":8.84,"y":1.8},{"x":7.26,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.7,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.7,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.6,"y":4.45},{"x":3.6,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.6,"y":4.45},{"x":6.7,"y":4.5},{"x":6.7,"y":9},{"x":3.6,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OTHER_FRONT": {"x":7.15,"y":0.83},
+              "OUTSIDE_FRONT": {"x":2.35,"y":3.55},
+              "MIDDLE_FRONT": {"x":5.7,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.8,"y":7.65}
+            },
+            "duties": {
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OTHER_FRONT": [{"x":6.36,"y":0},{"x":7.94,"y":0},{"x":7.94,"y":1.8},{"x":6.36,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":5.95,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":5.95,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":2.8,"y":4.45},{"x":2.8,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":2.8,"y":4.45},{"x":5.95,"y":4.5},{"x":5.95,"y":9},{"x":2.8,"y":9}]
+            }
+          }
+        }
+      },
+      "OPPOSITE_2": {
+        "variant": "DOUBLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "MIDDLE_FRONT": {"x":2.55,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":3.34,"y":0},{"x":1.76,"y":0},{"x":1.76,"y":1.8},{"x":3.34,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["OUTSIDE_FRONT","MIDDLE_FRONT"],
+            "droppers": ["OTHER_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "MIDDLE_FRONT": {"x":3.45,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "MIDDLE_FRONT": [{"x":4.24,"y":0},{"x":2.66,"y":0},{"x":2.66,"y":1.8},{"x":4.24,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4,"y":0},{"x":4,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":4,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":0.95,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":1.5,"y":5.42},
+              "OTHER_BACK": {"x":7.65,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":1.74,"y":0},{"x":0.16,"y":0},{"x":0.16,"y":1.8},{"x":1.74,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":2.3,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":2.3,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":5.4,"y":4.45},{"x":5.4,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":5.4,"y":4.45},{"x":2.3,"y":4.5},{"x":2.3,"y":9},{"x":5.4,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["OUTSIDE_FRONT"],
+            "droppers": ["OTHER_FRONT","MIDDLE_FRONT"],
+            "positions": {
+              "OUTSIDE_FRONT": {"x":1.85,"y":0.83},
+              "OTHER_FRONT": {"x":6.65,"y":3.55},
+              "MIDDLE_FRONT": {"x":3.3,"y":3.05},
+              "MIDDLE_BACK": {"x":0.95,"y":6.37},
+              "OTHER_BACK": {"x":7.25,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.2,"y":7.65}
+            },
+            "duties": {
+              "OUTSIDE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "MIDDLE_FRONT": ["SHORT","TIP"],
+              "MIDDLE_BACK": ["LINE"],
+              "OTHER_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "OUTSIDE_FRONT": [{"x":2.64,"y":0},{"x":1.06,"y":0},{"x":1.06,"y":1.8},{"x":2.64,"y":1.8}],
+              "OTHER_FRONT": [{"x":9,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":9,"y":4.1}],
+              "MIDDLE_FRONT": [{"x":4.5,"y":1.5},{"x":0,"y":1.5},{"x":0,"y":4.45},{"x":4.5,"y":4.45}],
+              "MIDDLE_BACK": [{"x":3.05,"y":4.5},{"x":0.2,"y":1.6},{"x":0,"y":1.6},{"x":0,"y":9},{"x":3.05,"y":9}],
+              "OTHER_BACK": [{"x":9,"y":4.1},{"x":6.2,"y":4.45},{"x":6.2,"y":9},{"x":9,"y":9}],
+              "OUTSIDE_BACK": [{"x":6.2,"y":4.45},{"x":3.05,"y":4.5},{"x":3.05,"y":9},{"x":6.2,"y":9}]
+            }
+          }
+        }
+      },
+      "MIDDLE_3": {
+        "variant": "SINGLE_LINE",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.42},
+              "MIDDLE_BACK": {"x":1.35,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":3.55},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.37},
+              "MIDDLE_BACK": {"x":1.75,"y":6.1},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.65}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      },
+      "PIPE": {
+        "variant": "DOUBLE_CROSS",
+        "variants": {
+          "DOUBLE_LINE": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OTHER_FRONT": {"x":5.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OTHER_FRONT": [{"x":5.06,"y":0},{"x":6.64,"y":0},{"x":6.64,"y":1.8},{"x":5.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "DOUBLE_CROSS": {
+            "blockerCount": 2,
+            "blockers": ["MIDDLE_FRONT","OTHER_FRONT"],
+            "droppers": ["OUTSIDE_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OTHER_FRONT": {"x":5.45,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OTHER_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OTHER_FRONT": [{"x":4.66,"y":0},{"x":6.24,"y":0},{"x":6.24,"y":1.8},{"x":4.66,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":5,"y":0},{"x":5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":5,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_LINE": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":4.25,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":7.5,"y":5.92},
+              "MIDDLE_BACK": {"x":1.35,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.46,"y":0},{"x":5.04,"y":0},{"x":5.04,"y":1.8},{"x":3.46,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          },
+          "SINGLE_CROSS": {
+            "blockerCount": 1,
+            "blockers": ["MIDDLE_FRONT"],
+            "droppers": ["OUTSIDE_FRONT","OTHER_FRONT"],
+            "positions": {
+              "MIDDLE_FRONT": {"x":3.85,"y":0.83},
+              "OUTSIDE_FRONT": {"x":1.6,"y":4},
+              "OTHER_FRONT": {"x":7.2,"y":3.05},
+              "OTHER_BACK": {"x":8.05,"y":6.87},
+              "MIDDLE_BACK": {"x":1.75,"y":6.75},
+              "OUTSIDE_BACK": {"x":4.55,"y":7.95}
+            },
+            "duties": {
+              "MIDDLE_FRONT": ["BLOCK"],
+              "OUTSIDE_FRONT": ["SHORT","TIP"],
+              "OTHER_FRONT": ["SHORT","TIP"],
+              "OTHER_BACK": ["LINE"],
+              "MIDDLE_BACK": ["CROSS"],
+              "OUTSIDE_BACK": ["DEEP"]
+            },
+            "zones": {
+              "MIDDLE_FRONT": [{"x":3.06,"y":0},{"x":4.64,"y":0},{"x":4.64,"y":1.8},{"x":3.06,"y":1.8}],
+              "OUTSIDE_FRONT": [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":4.6},{"x":0,"y":4.1}],
+              "OTHER_FRONT": [{"x":4.5,"y":1.5},{"x":9,"y":1.5},{"x":9,"y":4.45},{"x":4.5,"y":4.45}],
+              "OTHER_BACK": [{"x":6.1,"y":4.5},{"x":8.8,"y":1.6},{"x":9,"y":1.6},{"x":9,"y":9},{"x":6.1,"y":9}],
+              "MIDDLE_BACK": [{"x":0,"y":4.1},{"x":3.15,"y":4.45},{"x":3.15,"y":9},{"x":0,"y":9}],
+              "OUTSIDE_BACK": [{"x":3.15,"y":4.45},{"x":6.1,"y":4.5},{"x":6.1,"y":9},{"x":3.15,"y":9}]
+            }
+          }
+        }
+      }
+    }
+  }
+}

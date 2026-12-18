@@ -1,0 +1,91 @@
+#rotation-picker, .editor-buttons, .editor-header, .coordinate-fields {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#rotation-picker { justify-content: center; padding: 8px; }
+#rotation-picker button, .editor-buttons button,
+.editor-header button, .editor-header a {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.editor-header a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 650;
+  color: var(--blue);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.editor-header a:hover { background: #eaf1ff; }
+#rotation-picker [aria-pressed="true"] {
+  background: #eaf1ff;
+  color: #184dbd;
+  border-color: #9ebcf9;
+}
+#alignment, #editor-check, .editor-settings p { color: var(--muted); font-size: 14px; line-height: 1.4; }
+#alignment.warning, #editor-check.warning { color: #9e3b0a; font-weight: 600; }
+.responsibility { fill-opacity: .22; stroke-opacity: .86; stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
+.responsibility.highlighted { fill-opacity: .46; stroke-width: 9; }
+#practice-field { position: relative; flex: 1; background: radial-gradient(ellipse at center, #2ab5bc, #098b9a); }
+#practice { touch-action: none; }
+#practice .player, #practice .vertex { cursor: grab; }
+#practice .vertex.active circle:last-of-type { stroke: var(--blue); stroke-width: 9; }
+#practice .responsibility { cursor: default; }
+#editor { width: min(100%, 1350px); margin: auto; padding: var(--gap); }
+.editor-header { justify-content: space-between; padding-bottom: var(--gap); }
+.editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(315px, 31vw, 400px); gap: var(--gap); }
+.editor-grid .field { min-height: 540px; height: calc(100dvh - 55px - 3 * var(--gap)); }
+#rotation-picker button { flex: 1; max-width: 95px; padding: 0; }
+#editor-check { padding: 12px; text-align: center; }
+.editor-settings { display: flex; flex-direction: column; gap: 13px; padding: var(--inset); }
+.editor-settings label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.editor-settings .inline { display: flex; align-items: center; min-height: 40px; }
+.editor-settings input, .editor-settings select {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: 6px;
+  border: 1px solid #bac9df;
+  border-radius: 8px;
+}
+.editor-settings input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--blue); }
+.coordinate-fields label, .editor-buttons button { flex: 1; min-width: 0; }
+.editor-buttons button { padding: 4px; font-size: 14px; }
+#edit-message { color: #184dbd; font-weight: 600; }
+@media (max-width: 730px), (orientation: portrait) and (max-width: 1100px) {
+  .editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .editor-grid .field { height: min(100vw, 65dvh); min-height: 430px; }
+  .editor-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #editor-check, #edit-help, #edit-message { grid-column: 1 / -1; }
+  .editor-header h1 { font-size: 17px; }
+  .editor-header a, .editor-header button { padding: 0 6px; font-size: 14px; }
+}
+@media (max-width: 550px) {
+  .editor-settings { grid-template-columns: minmax(0, 1fr); }
+  #editor-check { font-size: 12px; }
+  #rotation-picker { gap: 4px; }
+}
+@media (min-width: 731px) and (max-width: 1100px) and (orientation: portrait) {
+  .editor-grid .field { height: clamp(450px, calc(100dvh - 500px), 75vw); }
+  .editor-settings { gap: 8px 14px; }
+}
+
+/* Defensive plans and observed contacts */
+#defense-settings { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#defense-settings label:last-child { grid-column: 1/-1; }
+#defense-settings select { max-width: 100%; }
+.opponent { background: #fee3e5; color: #ab1732; }
+#history li:has(.opponent) small { white-space: normal; }
+#court .blocker .jersey, #practice .blocker .jersey { stroke: #112d50; }
+#editor:has(#defense-settings:not([hidden])) .editor-settings { gap: 9px; }
+@media (min-width: 731px) and (orientation: landscape) {
+  #editor .editor-grid .field { position: sticky; top: var(--gap); }
+}
+@media (orientation: portrait), (max-width: 730px) {
+  #defense-settings { grid-column: 1 / -1; }
+}

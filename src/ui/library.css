@@ -1,0 +1,60 @@
+#open-matches {
+  display: grid;
+  min-height: 46px;
+  min-width: 90px;
+  place-content: center;
+  text-decoration: none;
+  color: #214572;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 650;
+  padding-inline: 8px;
+}
+#save-status { font-size: 11px; color: var(--muted); font-weight: 550; }
+#save-status[data-state=saved] { color: #00724f; }
+#save-status[data-state=error], #matches-page .danger, #rescue { color: #b82036; }
+#matches-page { max-width: 1100px; margin: auto; padding: 24px var(--pad) 48px; }
+#matches-page p { color: var(--muted); line-height: 1.5; margin-top: 8px; }
+#matches-page h1 { font-size: 32px; }
+#matches-page h2 { overflow-wrap: anywhere; }
+#matches-page a { color: var(--blue); text-decoration: none; font-weight: 650; padding-block: 14px; }
+.library-bar, .library-actions, .match-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.library-bar, .match-heading { justify-content: space-between; }
+.library-bar { margin-bottom: 30px; }
+#matches-page button { padding: 8px 17px; }
+#matches-page .danger { margin-left: auto; }
+#matches-page .library-actions button:not(.danger,.primary) { color: #214572; }
+#matches-page #library-message:not(:empty), #rescue { margin-top: 16px; }
+#matches-page #library-message { color: #274c84; font-weight: 600; }
+#match-list { display: grid; gap: 16px; margin: 20px 0; }
+.match-card { padding: 22px; }
+.match-card .library-actions { padding-top: 20px; }
+.match-heading span { font-size: 14px; font-weight: 600; border-radius: 8px; padding: 6px 10px; }
+.match-heading .live { background: #e4f7ed; color: #08694c; }
+.match-heading .finished { background: #eaf1ff; color: #134fb4; }
+.empty-library { padding: 50px 20px; border: 2px dashed #c5d3e2; border-radius: 18px; text-align: center; }
+@media (min-width: 731px) and (max-width: 965px) {
+  .tools { gap: 4px; }
+  .team { min-width: 0; }
+  .scoreboard, .score { gap: 8px; }
+  .tools button { width: 44px; }
+  .topbar { grid-template-columns: auto 1fr auto; }
+  .scoreboard { justify-content: center; }
+  h1 { font-size: 19px; }
+  h1 svg:not(.court-svg) { width: 27px; height: 27px; margin-right: 4px; }
+}
+@media (max-width: 730px) {
+  #matches-page { padding: 12px; }
+  .match-card { padding: 15px; }
+  .match-card .library-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #matches-page .danger { margin: 0; }
+  #matches-page button { padding: 6px 9px; font-size: 14px; }
+  .library-bar { margin-bottom: 16px; }
+}

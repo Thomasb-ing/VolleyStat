@@ -1,0 +1,14 @@
+{
+  "name": "volley-stat-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prise de statistiques et suivi tactique pour le volleyball en salle.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

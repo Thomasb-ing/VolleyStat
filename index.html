@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VolleyStat — Suivi de match</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/ui/styles.css">
+    <link rel="stylesheet" href="./src/ui/tactics.css">
+    <link rel="stylesheet" href="./src/ui/recording.css">
+    <link rel="stylesheet" href="./src/ui/library.css">
+    <link rel="stylesheet" href="./src/ui/keyboard.css">
+    <script type="module" src="./src/ui/main.js"></script>
+  </head>
+  <body>
+    <header inert>
+      <div class="topbar">
+        <h1><span data-icon="ball"></span>Volley<span>Stat</span></h1>
+        <section class="scoreboard" aria-label="Tableau de score">
+          <div class="team home">
+            <strong id="home-team"></strong>
+            <span id="home-status"></span>
+          </div>
+          <div class="score" aria-live="polite" aria-atomic="true">
+            <strong id="home-score"></strong>
+            <button id="journal" title="Journal des points" aria-label="Journal des points"><span id="set"></span><small id="sets"></small></button>
+            <strong id="away-score"></strong>
+          </div>
+          <div class="team away">
+            <strong id="away-team"></strong>
+            <span id="away-status"></span>
+          </div>
+        </section>
+        <div class="tools">
+          <a id="open-matches" href="#matchs">Matchs <small id="save-status" role="status">Ouverture…</small></a>
+          <button id="help" aria-label="Raccourcis clavier" title="Raccourcis et assistance" data-icon="keyboard"><small id="current-profile"></small></button>
+          <button id="fullscreen" aria-label="Plein écran" title="Plein écran" data-icon="expand"></button>
+        </div>
+      </div>
+    </header>
+    <noscript>Activez JavaScript pour afficher le terrain et saisir les actions.</noscript>
+    <main inert>
+      <section class="panel actions" aria-labelledby="action-title">
+        <h2 id="action-title"><span data-icon="bolt"></span>Actions</h2>
+        <div id="actions"></div>
+        <h2 id="away-title"><span data-icon="attack"></span>Attaque adverse</h2>
+        <div id="attack-origins" role="group" aria-labelledby="away-title">
+          <button data-attack="OUTSIDE_4">Poste 4</button>
+          <button data-attack="OPPOSITE_2">Poste 2</button>
+          <button data-attack="MIDDLE_3">Centre</button>
+          <button data-attack="PIPE">PIPE</button>
+          <button id="extra-event" aria-controls="extra-options">Autre</button>
+          <button data-attack="FREE_BALL">Free ball</button>
+        </div>
+      </section>
+
+      <section class="panel field" aria-label="Terrain et vues tactiques">
+        <div role="tablist" aria-label="Vue du terrain">
+          <button id="rotation" role="tab" aria-selected="true" aria-controls="arena">Rotation</button>
+          <button id="reception" role="tab" aria-selected="false" aria-controls="arena" tabindex="-1">Réception</button>
+          <button id="attack" role="tab" aria-selected="false" aria-controls="arena" tabindex="-1">Attaque</button>
+          <button id="defense" role="tab" aria-selected="false" aria-controls="arena" tabindex="-1">Défense</button>
+        </div>
+        <div id="arena" role="tabpanel" aria-labelledby="rotation">
+          <svg class="court-svg" id="court" role="group" aria-label="Terrain de volleyball"></svg>
+          <div class="spatial-tools">
+            <button id="out" hidden>Sortie</button>
+            <button id="erase-position" hidden aria-label="Effacer le repère actif">Effacer</button>
+          </div>
+          <div class="court-tools" id="tactical-bar" hidden>
+            <button id="show-zones" aria-pressed="true">Zones</button>
+            <button id="show-paths" aria-pressed="false" aria-label="Déplacements">Trajets</button>
+            <a id="open-editor" href="#tactiques">Éditer</a>
+          </div>
+          <div class="court-tools" id="defense-tools" hidden>
+            <button id="defense-zones" aria-pressed="true">Zones</button>
+            <a href="#defense-editor">Éditer</a>
+            <div id="defense-variant" hidden>
+              <button data-size="SINGLE">Simple</button>
+              <button data-size="DOUBLE">Double</button>
+              <button data-angle="LINE">Ligne</button>
+              <button data-angle="CROSS" aria-label="Diagonale">Diag.</button>
+            </div>
+          </div>
+        </div>
+        <div class="court-hint">
+          <span data-icon="pointer"></span>
+          <div><p id="hint" role="status"></p><small id="alignment"></small></div>
+          <button id="skip" title="Ignorer cette suggestion" aria-label="Ignorer la suggestion">→</button>
+        </div>
+        <div class="match-bar">
+          <button id="setup">Composition</button>
+          <strong id="rotation-name"></strong>
+          <button id="changes">Changements</button>
+        </div>
+      </section>
+
+      <aside aria-label="Suivi de l’échange">
+        <section id="console" tabindex="-1" aria-describedby="field-label" class="panel" aria-labelledby="draft-title">
+          <div class="draft-heading">
+            <div><h2 id="draft-title"></h2><small id="field-label" role="status"></small></div>
+            <button id="actor" aria-label="Auteur du geste"></button>
+          </div>
+          <div id="draft-body">
+            <div id="extra-options" hidden></div>
+            <div id="draft-options"></div>
+          </div>
+          <div class="draft-buttons">
+            <button id="cancel-draft">Annuler</button>
+            <button id="record" class="primary"><span data-icon="check"></span><span id="record-label">Enregistrer</span></button>
+          </div>
+        </section>
+        <section id="gesture-details" class="panel" aria-label="Plus de détails" hidden></section>
+        <section class="panel rally" aria-labelledby="rally-title">
+          <div class="history-heading">
+            <h2 id="rally-title"><span data-icon="history"></span>Échange<span id="count"></span></h2>
+            <button id="end-cause" title="Cause de fin d’échange" aria-controls="extra-options">Fin du point</button>
+            <button id="reopen" hidden>Rouvrir</button>
+            <button id="undo" aria-label="Annuler la dernière saisie" title="Annuler la dernière saisie" aria-keyshortcuts="Control+z Meta+z"><span data-icon="undo"></span></button>
+          </div>
+          <ol id="history" aria-label="Actions de l’échange"></ol>
+          <p id="empty" hidden>Aucune action pour cet échange.</p>
+        </section>
+        <div class="points">
+          <button id="won"><span data-icon="plus"></span>Point gagné</button>
+          <button id="lost"><span data-icon="minus"></span>Point perdu</button>
+        </div>
+      </aside>
+    </main>
+    <section id="matches-page" hidden aria-labelledby="matches-title">
+      <div class="library-bar">
+        <a href="#match">← Terrain</a>
+        <div class="library-actions">
+          <button id="import-match">Importer JSON</button>
+          <input type="file" id="match-file" accept=".json,application/json" hidden>
+          <button class="primary" id="new-match">+ Nouveau match</button>
+        </div>
+      </div>
+      <h1 id="matches-title">Mes matchs</h1>
+      <p>Enregistrés sur ce navigateur. Exportez régulièrement une copie JSON, notamment après chaque set.</p>
+      <button id="rescue" hidden>Exporter la saisie non enregistrée en JSON</button>
+      <p id="library-message" role="status"></p>
+      <div id="match-list"></div>
+      <p>Le JSON permet de restaurer un match. Le ZIP contient sept tables CSV pour l’analyse.</p>
+    </section>
+    <section id="editor" hidden aria-labelledby="editor-title">
+      <div class="editor-header">
+        <a href="#match" id="back-to-match">← Match</a>
+        <h1 id="editor-title">Réception 5-1</h1>
+        <button class="primary" id="save-plan">Enregistrer</button>
+      </div>
+      <div class="editor-grid">
+        <article class="panel field">
+          <div id="rotation-picker" aria-label="Rotation"></div>
+          <div id="practice-field">
+            <svg id="practice" class="court-svg" role="group" aria-label="Demi-terrain modifiable"></svg>
+          </div>
+          <p id="editor-check"></p>
+        </article>
+        <div class="panel editor-settings">
+          <h2 id="editor-plan-title">Plan de réception</h2>
+          <p id="plan-origin"></p>
+          <div id="defense-settings" hidden>
+            <label>Attaque adverse<select id="edit-origin"></select></label>
+            <label>Variante préférée<select id="edit-variant"></select></label>
+            <label>Contreurs<select id="edit-blockers"></select></label>
+          </div>
+          <label>Élément à modifier
+            <select id="edit-mode">
+              <option value="reception">Positions à la frappe</option>
+              <option value="zones">Zones de responsabilité</option>
+              <option value="movement">Destinations après le service</option>
+              <option value="attack">Attaque après réception</option>
+            </select>
+          </label>
+          <label class="inline"><input type="checkbox" id="preview-libero"> Avec le libéro</label>
+          <label><span id="item-label">Joueur</span><select id="edit-item"></select></label>
+          <label id="coverage-field" hidden>Mission arrière à échanger<select id="edit-coverage"></select></label>
+          <label id="vertex-field" hidden>Sommet du polygone<select id="vertex"></select></label>
+          <div class="coordinate-fields">
+            <label>X (m)<input type="number" step="0.01" min="0" max="9" id="metres-x"></label>
+            <label>Y (m)<input type="number" step="0.01" min="0" max="9" id="metres-y"></label>
+          </div>
+          <p id="edit-help"></p>
+          <div class="editor-buttons">
+            <button id="undo-edit">Annuler</button>
+            <button id="reset-plan">Exemple initial</button>
+          </div>
+          <div class="editor-buttons">
+            <button id="export-plan">Exporter JSON</button>
+            <button id="import-plan">Importer JSON</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p id="edit-message" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <div id="status" role="status" class="sr-only"></div>
+    <dialog id="shortcuts" aria-labelledby="help-title">
+      <form method="dialog">
+        <h2 id="help-title">Raccourcis clavier</h2>
+        <button aria-label="Fermer" data-icon="close" autofocus></button>
+      </form>
+      <h3>Assistance à la saisie</h3>
+      <div id="profiles" role="group" aria-label="Profil de saisie"></div>
+      <p id="profile-info"></p>
+      <label><input type="checkbox" id="advance"> Avancer après chaque chiffre valide</label>
+      <label><input type="checkbox" id="auto-save"> Express · enregistrer dès le choix du joueur</label>
+      <label><input type="checkbox" id="include-point"> Inclure le geste valide dans le point sans demander</label>
+      <p>Par défaut, vous choisissez quoi faire du brouillon avant le point. Une suggestion seule ne compte jamais.</p>
+      <label><input type="checkbox" id="player-keys"> Afficher les raccourcis des postes sur les maillots</label>
+      <h3>Parcours clavier</h3>
+      <p id="key-guide"></p>
+      <p>Les chiffres correspondent au champ encadré. Pour un joueur, utilisez son poste actuel. Pour une zone, seule la zone est enregistrée. Au contre, terminez la liste avec le champ suivant.</p>
+      <p>Sur AZERTY, tapez les chiffres sans Maj. Si le moins partage la touche 6, utilisez Suppr ou le moins du pavé numérique pour effacer.</p>
+      <h3>Personnaliser les touches</h3>
+      <p>Activez une case puis pressez la combinaison souhaitée. La deuxième case est une alternative. Supprimez une alternative avec Retour arrière. Les changements de touches prennent effet après application.</p>
+      <div id="key-map"></div>
+      <div class="key-footer">
+        <p id="key-error" role="alert"></p>
+        <button id="reset-keys">Réinitialiser</button>
+        <button id="apply-keys" class="primary">Appliquer les touches</button>
+      </div>
+    </dialog>
+    <dialog id="pending" aria-labelledby="pending-title">
+      <h2 id="pending-title"></h2>
+      <p id="pending-info"></p>
+      <button id="pending-keep" autofocus>Revenir au brouillon</button>
+      <button id="pending-save" class="primary"></button>
+      <button id="pending-drop"></button>
+    </dialog>
+    <dialog id="match-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button id="dismiss" aria-label="Fermer" data-icon="close"></button>
+      </div>
+      <form id="match-form" novalidate>
+        <div id="dialog-body"></div>
+        <div class="dialog-foot">
+          <p id="form-error" role="alert"></p>
+          <button id="apply" class="primary" type="submit"></button>
+        </div>
+      </form>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+  </body>
+</html>
