@@ -22,7 +22,7 @@ export function askDraft({ title, message, saveLabel, save, discardLabel, discar
 export function listenForCommands(settings, moveCursor, execute) {
   const surface = control('console');
   document.addEventListener('keydown', event => {
-    if (document.querySelector('main').inert || !control('matches-page').hidden || !control('editor').hidden ||
+    if (document.querySelector('main').inert || document.querySelector('main').hidden || !control('matches-page').hidden || !control('editor').hidden ||
       document.querySelector('dialog[open]')) return;
     const id = shortcutFor(event, settings.bindings);
     const active = event.target === surface;
@@ -45,11 +45,11 @@ export function initKeyboardHelp(settings, changed) {
   let bindings;
   let listening;
   const descriptions = {
-    EXPRESS: 'Joueur puis validation. Au contre, vous gardez la main pour ajouter plusieurs participants.',
+    EXPRESS: 'Joueur puis validation. Pour une passe accélérée, choisissez le destinataire. Au contre, ajoutez les participants.',
     ASSISTE: 'Parcours principal du geste avec validation manuelle. Les champs facultatifs peuvent être ignorés.',
     DETAILLE: 'Le parcours inclut aussi les autres options principales. Plus de détails ouvre les champs secondaires.',
   };
-  const names = { advance: 'advance', 'auto-save': 'autoSave', 'include-point': 'pointPolicy' };
+  const names = { advance: 'advance', 'skip-filled': 'skipFilled', 'auto-save': 'autoSave', 'include-point': 'pointPolicy' };
   function showPreferences() {
     control('current-profile').textContent = profiles[settings.profile];
     control('profile-info').textContent = descriptions[settings.profile];

@@ -6,7 +6,7 @@ Le moteur suit les deux équipes, les rotations, le service, les changements et 
 
 **Sauvegarde automatique dans IndexedDB.** Le brouillon et les gestes validés sont enregistrés séparément sur ce navigateur, même au milieu d’un échange. Le bouton **Matchs** affiche l’état de l’écriture. Exporter régulièrement une copie JSON, en particulier après chaque set.
 
-![Console avec réception et passe enregistrées, attaque en préparation vers la zone 5 adverse](docs/recording.png)
+![Console avec réception et passe enregistrées, attaque en préparation vers la zone 5 adverse](docs/results.png)
 
 ## Lancer l’application
 
@@ -66,12 +66,20 @@ En paysage, les trois colonnes occupent environ 18 %, 47 % et 35 % de la largeur
 
 1. Choisir le geste ou garder la suggestion. Toucher le **maillot** de l’auteur réel. Un contour doré le repère sur le terrain. Toucher son numéro en haut du panneau pour corriger l’auteur.
 2. Pour une saisie minimale, toucher **Enregistrer** immédiatement. Pour préciser le destinataire d’une passe, toucher son maillot avant de valider. En réception et en défense, cette option se trouve sous **Plus de détails**. Un anneau vert l’identifie.
-3. Au besoin, préciser les options avant d’enregistrer. Une seconde pression sur la même valeur la retire. Aucune technique, qualité ou issue du geste n’est présélectionnée.
+3. Vérifier les valeurs **Auto** en pointillé. Toucher une autre valeur pour la modifier ou toucher la valeur proposée pour la confirmer manuellement. Une seconde pression sur la même valeur la retire. Le clavier permet aussi de vider directement le champ actif avec Suppr.
 4. **Enregistrer** ajoute une ligne à l’échange et prépare le prochain geste probable. **Annuler** ou Échap vide uniquement le brouillon. Si le brouillon contient une observation, changer de geste propose de revenir au brouillon, de l’abandonner explicitement ou de l’enregistrer s’il est valide. La flèche **→** sous le terrain ignore la suggestion sans ajouter de contact fictif.
 
 **Plus de détails** remplace temporairement l’historique par les champs secondaires. Les boutons principaux et le score restent en place. Faire défiler ce panneau si nécessaire. Le même bouton réaffiche l’échange. Chaque détail est facultatif.
 
-Pour une passe haute à deux mains vers le n° 11, choisir **Passe**, toucher le passeur puis le n° 11 et choisir **Dix doigts**. Ouvrir **Plus de détails** et choisir **Haute** dans Tempo. Ajouter la direction ou l’origine offensive prévue uniquement si elles sont connues. Valider avec **Enregistrer**.
+### De la réception à l’attaque
+
+Après une réception ou une défense enregistrée **ballon en jeu**, le terrain demande directement le destinataire de la passe si le passeur est proposé. Vérifier le numéro en pointillé. Si un autre joueur prend la deuxième touche, utiliser **Changer le passeur** ou **J**, puis sélectionner son maillot, y compris celui du libéro. En l’absence de passeur identifié, choisir d’abord l’auteur.
+
+Pour activer la passe en un clic, ouvrir **Presets → Passe → Validation automatique → Au clic sur le destinataire**, puis **Enregistrer**. Pour revenir à la validation manuelle quel que soit le profil, choisir **Désactivé**. Le profil Assisté utilise la validation manuelle par défaut.
+
+- Pour une passe haute à deux mains, vérifier **Dix doigts**, puis choisir **Plus de détails → Tempo → Haute**. Toucher ensuite le destinataire. En mode accéléré, ce choix enregistre la passe telle qu’affichée et propose l’attaque avec les réglages de ce joueur. En mode manuel, terminer par **Enregistrer**.
+- Pour une deuxième main, passer directement à **Attaque**, choisir l’auteur puis **Plus de détails → Deuxième main**. La passe proposée reste absente du journal. Un renvoi direct peut aussi être indiqué dans le résultat de la réception.
+- Au service de notre équipe, vérifier le serveur proposé au poste 1 et sa technique individuelle si elle est configurée. Toucher la cible facultative ou valider directement. **Changer le serveur** permet de saisir un autre joueur.
 
 | Geste | Saisie et observations |
 | --- | --- |
@@ -90,10 +98,10 @@ Pour une passe haute à deux mains vers le n° 11, choisir **Passe**, toucher le
 
 Le texte sous le terrain indique ce que le prochain toucher va sélectionner. Les maillots gris sont des cibles directes pour la souris, le doigt et le stylet. Si deux maillots se superposent, le rendu les écarte et un trait relie chaque maillot décalé à son emplacement tactique. La composition et les coordonnées du plan restent intactes.
 
-- Le **contour pointillé** signale une suggestion. Le serveur vient de la rotation, le passeur de son rôle s’il est unique et l’attaquant de la passe immédiatement précédente si son destinataire est connu. Confirmer en touchant le maillot ou **Utiliser le n° …**. Toute autre sélection reste possible.
-- Pour une **passe**, sélectionner le passeur puis le destinataire. Une flèche en pointillés les relie. **Changer le passeur** réactive la sélection de l’auteur.
+- Le **contour pointillé** signale une suggestion. Le serveur vient de la rotation, le passeur de son rôle s’il est unique et l’attaquant de la passe immédiatement précédente si son destinataire est connu. **Enregistrer n° …** ou Entrée confirme le geste et le joueur affiché. Utiliser **J** pour choisir un autre auteur.
+- Pour une **passe**, le choix du destinataire confirme aussi le passeur proposé. En validation manuelle, une flèche en pointillés les relie. **Changer le passeur** réactive la sélection de l’auteur.
 - Les **arcs violets** distinguent les participants observés au contre. Les crochets du plan défensif indiquent les contreurs prévus. La saisie accepte aussi un joueur arrière ou un libéro, sans attribuer automatiquement une faute ni modifier le plan.
-- En **service** et en **attaque**, le terrain passe directement à la destination après le choix de l’auteur. Toucher la cible adverse ou la marge turquoise au-delà des lignes pour une sortie localisée. **Sortie** indique une sortie sans coordonnées précises. **Effacer** retire le repère actif. On peut enregistrer le geste sans aucune cible.
+- En **service** et en **attaque**, le terrain passe directement à la destination lorsque l’auteur est proposé ou choisi. Toucher la cible adverse ou la marge turquoise au-delà des lignes pour une sortie localisée. **Sortie** indique une sortie sans coordonnées précises. **Effacer** retire le repère actif. On peut enregistrer le geste sans aucune cible.
 - **Départ**, **Destination**, **Chute** et **Position réelle** donnent la priorité à l’endroit touché, même sous un joueur. Le repère sombre marque le départ, le bleu la cible, le rouge la chute et la croix violette l’intervention observée. La liaison en pointillés entre deux coordonnées est un schéma indicatif. Aucune trajectoire n’est mesurée.
 - Au clavier, sélectionner une zone par Tab puis Entrée ou Espace. Cette saisie conserve uniquement le camp et le numéro de zone. Pour une **Position réelle**, déplacer le repère avec les flèches par pas de 10 cm puis valider avec Entrée.
 
@@ -111,9 +119,42 @@ Le texte sous le terrain indique ce que le prochain toucher va sélectionner. Le
 
 Les libellés complets apparaissent dans le titre du groupe après sélection. Une note absente vaut `null`. La faute autonome conserve sa seule note possible, 0. Un geste non identifié reste sans note. **Qualité** et **Résultat** sont saisis séparément. La note 4 d’une attaque ne renseigne aucun résultat et ne modifie aucun score. Une attaque gagnante ne note jamais la passe précédente. Pour un service, une attaque ou un contre, « Inconnu » enregistre un résultat explicitement indéterminé (`UNKNOWN`). Laisser le groupe vide conserve `null`.
 
-**Seuls Point gagné et Point perdu valident l’échange.** On peut valider un échange incomplet ou vide. Une suggestion vide reste sans effet. Par défaut, un brouillon renseigné ouvre un choix entre revenir à la saisie, donner le point seul ou inclure le geste si sa validation est possible. L’option **Inclure le geste valide dans le point sans demander** automatise ce dernier choix pour un geste déjà valide. Un auteur seulement suggéré exige une confirmation explicite. Le geste et le point sont alors enregistrés en une seule transition. La flèche courbe annule les deux ensemble. **Rouvrir** conserve le geste pour correction. Une attaque gagnante ou un ace laisse le score inchangé jusqu’à la validation du point.
+### Enregistrer un geste et son résultat en une touche
+
+Dans la console de notre équipe, les boutons **Valider le geste** confirment l’auteur affiché et enregistrent immédiatement le résultat choisi. **Nous +1** et **Adv. +1** terminent aussi l’échange. **Suite** laisse le score inchangé. Vérifier le numéro proposé avant d’appuyer. Pour un contre, désigner au moins un participant. La liste complète et le contact réel restent deux informations distinctes.
+
+| Geste | W · Nous +1 | Z · Adv. +1 | K · Suite | Maj+K · Selon le geste |
+| --- | --- | --- | --- | --- |
+| Service | Ace | Faute | Ballon en jeu | — |
+| Réception | — | Faute directe | Ballon en jeu | — |
+| Passe ou free ball | Point gagnant | Faute directe | Ballon en jeu | — |
+| Attaque | Attaque gagnante | Faute directe | Ballon en jeu | Contrée perdante · Adv. +1 |
+| Défense | — | Défense ratée | Maintenue en jeu | Exploitable · Suite |
+| Contre | Contre gagnant | Faute de contre | Ballon en jeu | Ballon ralenti · Suite |
+| Faute individuelle ou d’équipe | — | Valider la faute | — | — |
+
+**Parcours mesuré dans WebKit avec les presets initiaux**, dès que la réception est proposée au service adverse. Chaque toucher ou frappe compte pour une interaction, sans saisie de zone facultative.
+
+1. Toucher le réceptionneur au poste 5 ou taper **5**.
+2. Choisir **Ballon en jeu** ou **K**.
+3. Toucher le destinataire au poste 2 ou taper **2**.
+4. Confirmer la passe par **Enregistrer** ou **Entrée**.
+5. Choisir **Attaque gagnante** ou **W**. Le score, le service et la rotation sont mis à jour ensemble.
+
+Avec la passe en un clic activée dans Presets, l’étape 4 disparaît. Il reste **quatre interactions**. Ces mesures excluent le réglage initial, les ajustements facultatifs et les confirmations exceptionnelles comme le retour du libéro.
+
+**Qualité et résultat.** Pour ces commandes, une attaque gagnante correspond à 4, une attaque contrée pour un point adverse et une faute terminale à 0. La note calculée porte la mention « déduit ». Une note volontairement effacée reste absente. Un ace ou un contre gagnant seuls ne fixent aucune note maximale. En défense, **Défense exploitable** indique explicitement 2 et ballon en jeu. **Défense ratée** enregistre le résultat terminal `FAULT`. **Ballon maintenu en jeu** conserve la note compatible déjà affichée, éventuellement inconnue. Une note manuelle incompatible bloque la commande et un message indique le conflit. Modifier ou effacer la note, puis recommencer. Une correction qui conserve une contradiction est signalée dans le journal.
+
+**Autres résultats et corrections.** Ouvrir **Plus de détails → Résultat** ou taper **O** pour modifier uniquement le résultat du brouillon, par exemple un retour direct ou une tentative de contre sans contact. **Enregistrer** et **Entrée** seuls enregistrent le geste sans changer le score. Les commandes groupées sont désactivées en correction et pour les observations adverses.
+
+**Point gagné et Point perdu** restent disponibles pour un échange incomplet ou vide. Ces commandes ne modifient jamais le résultat du geste précédent et ne lui attribuent aucune responsabilité. Une suggestion vide reste sans effet. Par défaut, un brouillon renseigné ouvre un choix entre revenir à la saisie, donner le point seul ou inclure le geste si sa validation est possible. L’option **Inclure le geste valide dans le point sans demander** automatise ce dernier choix pour un geste déjà valide. L’auteur seulement suggéré exige une confirmation explicite. La cause facultative **Fin du point** reste indépendante du résultat du geste.
+
+La flèche courbe ou **Ctrl+Z / ⌘ Z** annule le geste et le point ensemble et retrouve le brouillon précédent. **Rouvrir** conserve le dernier geste pour le corriger avec **F4**, puis valider à nouveau le point.
 
 ### Corriger et rouvrir
+
+- **Corriger** ou **F4** charge le dernier geste de l’échange en cours dans la console. Le brouillon suivant est mis de côté, y compris en cas de rechargement. Les points et la validation automatique sont suspendus. **Entrée** applique les modifications. **Échap** revient au brouillon intact. Changer le destinataire d’une passe met à jour l’attaquant proposé et ses presets en préservant les observations manuelles.
+- Une incohérence entre deux gestes, par exemple un autre geste après une faute, déclenche un avertissement dans l’historique et le journal. Vérifier les observations avant de les corriger. Une mention **déduit** indique que le geste suivant confirme la poursuite du jeu.
 
 - Toucher une ligne de l’historique pour ouvrir le formulaire de correction avancée ou supprimer le geste. La flèche courbe de l’historique restaure aussi une suppression ou une correction.
 - Après validation, **Rouvrir** revient à l’instant précédant le point, avec les actions, le score, le service, la composition et les rotations d’origine. Corriger puis valider à nouveau. Le journal contient alors un seul point pour cet échange.
@@ -184,6 +225,32 @@ Ouvrir **Défense → Éditer** ou [l’éditeur de défense](http://127.0.0.1:8
 - Dans **Zones de couverture**, choisir le joueur puis déplacer les sommets de son polygone. **Exemple initial** rétablit le couple rotation et attaque affiché, variantes comprises.
 - **Enregistrer** conserve les plans et les variantes retenues dans le navigateur, séparément de la réception. **Exporter JSON** inclut le brouillon. **Importer JSON** vérifie le fichier avant de charger un brouillon à enregistrer. Revenir au **Match** par le lien interne pour conserver l’échange.
 
+## Presets
+
+Ouvrir **Presets** dans l’en-tête du match. Choisir le geste puis modifier les réglages généraux ou sélectionner un joueur dans **Par joueur**. L’aperçu simule sa sélection. Revenir à **Aperçu sans choix manuel** pour voir la proposition selon le service, la composition réelle et la dernière passe. **Enregistrer** applique les modifications au geste en cours et aux suivants. **Terrain sans enregistrer** abandonne les réglages en préparation. **Restaurer les valeurs initiales** puis **Enregistrer** réinitialise tous les gestes et tous les joueurs.
+
+![Exemple de serveur configuré avec une technique individuelle flottante](docs/presets.png)
+
+| Geste | Joueur suggéré au départ | Technique | Qualité | Résultat |
+| --- | --- | --- | --- | --- |
+| Service | Poste 1 si notre équipe sert | Selon le joueur | — | En jeu |
+| Réception | — | Manchette | 3 · Positive | En jeu |
+| Passe | Passeur en jeu si unique | Dix doigts | 4 · Parfaite | En jeu |
+| Attaque | Destinataire de la dernière passe si elle précède directement l’attaque | Frappée | — | En jeu |
+| Défense | — | Manchette | 2 · Exploitable | En jeu |
+| Free ball | — | Manchette | — | En jeu |
+| Contre, faute | — | — | — | — |
+
+Un tiret indique un champ vide. Aucune zone, coordonnée ou participation au contre n’est proposée. Les presets concernent notre équipe. Le joueur suggéré peut être désactivé ou remplacé par un joueur précis, proposé seulement lorsqu’il est sur le terrain. Le libéro et le joueur qu’il remplace ont chacun leurs propres réglages. Pour un contre, la personnalisation individuelle s’applique si un seul participant est sélectionné. Un contre collectif utilise les valeurs générales.
+
+Par exemple, choisir **Service** et régler la technique du n° 9 sur **Flottant**, puis celle du n° 7 sur **Smashé lifté**. Le changement de serveur adapte la technique proposée. Pour un joueur donné, **Réglage général** reprend le choix commun et **Désactivé** laisse le champ vide. Une saisie ou un effacement manuel reste prioritaire, même si l’auteur change. Le moteur consulte ensuite le contexte, puis les valeurs individuelles et enfin les valeurs générales. Un champ inconnu reste à `null`.
+
+**Validation automatique** suit le profil par défaut. On peut la désactiver pour le geste ou l’activer après le choix explicite du destinataire pour une passe, le choix de l’auteur pour les autres gestes individuels, la sélection d’une faute collective ou la confirmation de la liste des contreurs. Ce réglage peut donc accélérer la saisie même en profil Assisté. Une simple proposition ne valide jamais de geste ni de point. **Après ce geste** permet de désactiver la proposition suivante sans modifier les suggestions de début d’échange.
+
+**Les valeurs Auto conservées lors de la validation entrent dans les statistiques.** Vérifier les valeurs proposées avant validation ou désactiver les champs que l’on préfère laisser inconnus. Le journal signale les techniques, qualités et résultats conservés automatiquement. Un changement de réglage ne réécrit jamais les événements déjà validés.
+
+Les préférences sont locales au navigateur dans IndexedDB, indépendantes du journal du match. Les réglages généraux sont communs aux matchs. Les choix individuels sont indexés par le nom d’équipe et l’identifiant du joueur, car plusieurs équipes peuvent utiliser les mêmes identifiants. Renommer une équipe change donc les réglages individuels retrouvés. Les exports de match conservent les valeurs retenues et leur provenance, sans embarquer les préférences du navigateur.
+
 ## Raccourcis et assistance
 
 L’icône clavier en haut à droite ouvre l’aide et indique le profil actif. Sélectionner un geste pour activer le parcours. Le titre du panneau et la bordure bleue indiquent le champ piloté par les chiffres. La consigne sous le terrain indique ce que sélectionnera un toucher. On peut ainsi noter une attaque au clavier et viser sa destination directement sur le terrain.
@@ -194,8 +261,11 @@ L’icône clavier en haut à droite ouvre l’aide et indique le profil actif. 
 | Défense, contre, free ball, faute | D, C, F, X |
 | Attaque adverse en 4, en 2, au centre, en PIPE | Alt+4, Alt+2, Alt+3, Alt+6 ou V, B, N, M |
 | Point gagné, point perdu | + ou G, * ou L |
+| Geste gagnant et point, faute ou défense ratée et point | W, Z |
+| Ballon en jeu, résultat particulier du geste | K, Maj+K |
 | Avancer sans saisir, revenir, quitter le parcours | Tab, Maj+Tab, F8 |
 | Enregistrer, annuler le brouillon | Entrée, Échap |
+| Corriger le dernier geste | F4 |
 | Annuler la dernière transition enregistrée | Ctrl+Z ou ⌘ Z |
 | Effacer le champ facultatif actif | − ou Suppr |
 | Confirmer le joueur proposé | Espace |
@@ -204,17 +274,17 @@ L’icône clavier en haut à droite ouvre l’aide et indique le profil actif. 
 | Destination, départ, détails | U, I, F2 |
 | Confirmer la liste des contreurs, faute collective | H, E |
 
-**Exemple en profil Assisté.** Taper `R 5 1 3 Entrée` enregistre une réception en manchette, positive, par le joueur du poste 5. Pour la passe proposée, taper `Espace 2 Entrée` confirme le passeur et le destinataire au poste 2 sans préciser la technique ou la note. Pour corriger le passeur, revenir au champ auteur avec J. L’attaquant proposé ensuite est le destinataire. Une attaque maintenue en jeu met en évidence les origines adverses. Après une attaque adverse, choisir le défenseur ou appuyer sur C.
+**Exemple avec les presets initiaux.** Taper `R 5 Entrée` enregistre une réception en manchette, positive, par le joueur du poste 5. Taper `2 Entrée` pour la passe au joueur du poste 2 ou simplement `2` si la validation accélérée est activée. La console propose ensuite l’attaque de ce joueur. Entrée confirme les valeurs affichées. Après une attaque maintenue en jeu, choisir l’origine de l’attaque adverse puis le défenseur, ou appuyer sur C pour le contre.
 
 - Les touches 1 à 6 identifient les **postes actuels**, y compris celui du libéro. L’aide permet d’afficher les touches sur les maillots. Au contre, chaque chiffre ajoute ou retire un joueur. Tab passe au résultat. Seul H ou **Liste complète** confirme l’effectif.
 - Pour une destination ou un départ, 1 à 6 indiquent la **zone** du camp concerné. Les coordonnées restent inconnues. Pour la technique et le résultat, suivre les numéros des boutons. La note va de 0 à 4 selon le geste. Tab conserve une valeur manquante.
-- Au service, le premier champ est la technique si le serveur est proposé. Maj+Tab permet de changer de serveur. Lorsque le bouton indique **Enregistrer n° …**, Entrée confirme aussi cet auteur proposé. Sans observation, confirmer d’abord le joueur. Toute suggestion peut être remplacée en touchant directement le bon maillot en mode auteur.
+- **Ignorer les champs préremplis en avance automatique**, dans l’aide clavier, permet de passer les presets du parcours principal. Tab et Maj+Tab gardent accès aux champs préremplis pour les modifier. J, T, Q et O permettent aussi de revenir directement au joueur, à la technique, à la qualité et au résultat.
 - Tab et Maj+Tab parcourent les champs uniquement lorsque la console a le focus. Aux extrémités, la navigation ordinaire reprend. F8 donne le focus à l’aide. Les formulaires, fenêtres de dialogue et éditeurs gardent leur clavier habituel.
 - Sur AZERTY, utiliser la rangée numérique sans Maj. Sur les claviers où le signe moins partage la touche 6, celle-ci saisit 6. Utiliser Suppr, le moins du pavé numérique ou personnaliser cette commande. Si Option ou Alt est intercepté, utiliser les lettres alternatives.
 
 ### Profils et personnalisation
 
-**Assisté** est le profil par défaut. Il suit les champs usuels du geste avec validation manuelle. **Express** privilégie l’auteur et la validation. L’enregistrement dès la sélection du joueur est facultatif et désactivé par défaut. Un contre collectif garde sa validation manuelle. **Détaillé** ajoute les autres choix principaux au parcours. F2 donne accès aux détails facultatifs. Changer de profil ou désactiver l’avancement automatique préserve les observations du brouillon.
+**Assisté** est le profil par défaut. Il suit les champs usuels du geste avec validation manuelle. **Express** privilégie l’auteur et la validation. L’enregistrement dès la sélection du joueur est facultatif et désactivé par défaut. Un contre collectif garde sa validation manuelle sauf réglage spécifique dans Presets. **Détaillé** ajoute les autres choix principaux au parcours. F2 donne accès aux détails facultatifs. Changer de profil ou désactiver l’avancement automatique préserve les observations du brouillon.
 
 Dans l’aide, activer une case, taper la combinaison souhaitée et choisir **Appliquer les touches**. Chaque commande, chiffres compris, accepte une alternative. Retour arrière retire une alternative. Les conflits doivent être résolus avant application. **Réinitialiser** puis **Appliquer les touches** rétablit les raccourcis initiaux. Les préférences sont communes aux matchs du navigateur pour cette adresse et ce port. IndexedDB les conserve séparément des archives de match. L’affichage des touches sur les maillots reste propre à la vue du match.
 
@@ -234,7 +304,7 @@ Pour exécuter les tests avec ce même moteur, remplacer `server.js` par `--test
 npm test
 ```
 
-Cette commande lance `node --test`. Les tests utilisent les modules natifs `node:test` et `node:assert/strict`. Ils vérifient les coordonnées, les compositions, les rotations, les points, les sets, les changements, l’annulation et les réponses du serveur en mémoire sans ouvrir de port. [Les tests des événements](tests/events.test.js) couvrent aussi les échanges longs, les contacts manquants, les résultats des gestes, les corrections, la réouverture et les validations répétées. [Les tests de la console](tests/action-draft.test.js) couvrent les saisies partielles, les gestes collectifs, les zones et la reprise JSON. Les [tests du terrain](tests/court-input.test.js) vérifient les six rotations, le libéro, les vues tactiques, les suggestions, les coordonnées, les sorties et les corrections. Les [tests de saisie assistée](tests/assistance.test.js) comparent les événements produits au clavier, par le terrain et par saisie mixte, les profils, les commandes personnalisées et les fins de point groupées. Pour vérifier aussi l’écoute HTTP et le rendu dans le navigateur, suivre la procédure de lancement et essayer la saisie.
+Cette commande lance `node --test`. Les tests utilisent les modules natifs `node:test` et `node:assert/strict`. Ils vérifient les coordonnées, les compositions, les rotations, les points, les sets, les changements, l’annulation et les réponses du serveur en mémoire sans ouvrir de port. [Les tests des événements](tests/events.test.js) couvrent aussi les échanges longs, les contacts manquants, les résultats des gestes, les corrections, la réouverture et les validations répétées. [Les tests de la console](tests/action-draft.test.js) couvrent les saisies partielles, les gestes collectifs, les zones et la reprise JSON. Les [tests du terrain](tests/court-input.test.js) vérifient les six rotations, le libéro, les vues tactiques, les suggestions, les coordonnées, les sorties et les corrections. Les [tests de saisie assistée](tests/assistance.test.js) comparent les événements produits au clavier, par le terrain et par saisie mixte, les profils, les commandes personnalisées et les fins de point groupées. Les [tests des résultats](tests/results.test.js) vérifient les commandes contextuelles, le nombre d’interactions des deux parcours, les conflits de notation et la restauration du brouillon après un point. Les [tests des presets](tests/presets.test.js) couvrent les priorités, les changements d’auteur, les rotations, le libéro, les corrections et la reprise des réglages. Pour vérifier aussi l’écoute HTTP et le rendu dans le navigateur, suivre la procédure de lancement et essayer la saisie.
 
 ## Architecture
 
@@ -246,6 +316,8 @@ Le navigateur exécute directement les modules JavaScript. Le serveur Node.js é
 | `src/ui/` | Rendu et interactions | `main.js` coordonne les saisies, `keyboard.js` traite le focus, les commandes et leur personnalisation, `console.js` rend les boutons et les consignes, `recording.js` affiche l’historique, le journal et les corrections avancées, `dialog.js` fournit les formulaires communs, `match-controls.js` gère le match, `court-input.js` traite les Pointer Events et le clavier, `court.js` dessine le terrain |
 | `src/core/` | Métier sans DOM | `match.js` ouvre et valide les échanges, `action-draft.js` prépare les gestes, `assistance.js` pilote le parcours et la décision de fin de point, `shortcuts.js` normalise les touches et vérifie les affectations, `spatial.js` valide les repères et détermine les zones, `events.js` valide les gestes et suggère la suite, `rotation.js` traite les compositions, `rally.js` conserve les transitions annulables |
 | `src/tactics/` | Calculs sans DOM | `serve-receive.js` et `defense.js` valident les plans et calculent les formations. `geometry.js` contrôle les points et les polygones |
+| `src/core/presets.js` et `field-sources.js` | Présélection et provenance | Résolution pure à partir de `ActionDefinitions.preset`, du contexte et des préférences. Suivi des corrections et des valeurs déduites |
+| `src/ui/presets.js` | Réglages et aperçu | Édition d’une copie locale. La simulation utilise le même moteur que la console |
 | `src/ui/tactics-editor.js` | Édition indépendante du match | Brouillon, glisser-déposer SVG, saisie numérique et aperçu par rotation |
 | `src/stats/` | Calcul des indicateurs par joueur et par équipe | `observations.js` recalcule les fréquences par geste, les fautes, les participations et les contacts au contre |
 | `src/storage/` | Persistance et transferts | `database.js` gère IndexedDB, `archive.js` la sérialisation et la reprise, `csv.js` les tables, `download.js` le ZIP et `tactics.js` les plans |
@@ -287,6 +359,18 @@ Les champs `serviceStance`, `tempo`, `direction`, `plannedAttackType`, `dive` et
 Le journal utilise [summarizeActions](src/stats/observations.js) pour calculer les fréquences par technique, qualité et résultat. La fonction accepte un filtre joueur facultatif en troisième argument. Dans `byAction[code].details`, chaque détail renseigné a sa propre répartition. Par exemple, deux défenses dont une seule porte la mention « Plongeon non » donnent deux gestes et une seule réponse négative. La taille du contre ne figure dans les fréquences qu’après confirmation de la liste.
 
 Une participation au contre sans contact désigné est comptabilisée sans attribuer le résultat collectif à chaque participant. La saisie et la correction empêchent d’ajouter une faute déjà indiquée comme résultat du geste précédent de la même équipe. Pour les anciennes archives, le journal et les CSV comptent la faute une seule fois en conservant les deux événements. Une note zéro seule ne suffit jamais à établir une faute objective.
+
+Le brouillon sépare `suggestedActorId` et `actorId`. Le dictionnaire facultatif `fieldSources` suit les valeurs de chaque champ. Les codes sont `MANUAL` (saisie explicite, y compris un effacement), `CONTEXT` (suggestion du match), `INDIVIDUAL` (joueur), `GENERAL` (geste) et `DERIVED` (calcul, par exemple le poste ou le nombre de contreurs confirmés). L’acceptation d’une suggestion via Espace garde sa provenance. La sélection directe d’un maillot est manuelle. L’événement utilise `playerId` à la place de `actorId`. Les anciens événements sans provenance restent lisibles. Le rejeu du journal ne consulte jamais les presets actuels.
+
+### Saisie accélérée et continuité du jeu
+
+- Les entrées `ActionDefinitions.quickResults` associent le bouton et la commande à un résultat, au vainqueur éventuel et à une correspondance de qualité quand celle-ci existe. [results.js](src/core/results.js) prépare une copie validée du geste. Les chemins clavier et tactiles appellent tous deux `submitResult`, puis `logEvent` pour poursuivre ou `validatePoint` avec `finalEvent` pour terminer. Une confirmation du libéro différée conserve l’identifiant de l’échange. Une erreur laisse le brouillon d’origine intact.
+- La commande de point groupée conserve l’objet facultatif `inputBefore` dans l’historique d’annulation. Le brouillon et le champ clavier sont ainsi restaurables depuis IndexedDB et le JSON. Ils sont exclus des statistiques et du CSV. Le rejeu des archives précédentes reste compatible. Une modification du résultat recalcule ou retire uniquement une note précédemment déduite.
+
+- [assistance.js](src/core/assistance.js) prépare le geste suivant avec `nextDraft`. Les sélections sur le SVG et au clavier passent par `refreshSelection` puis `autoRecord`. Seul un changement explicite de destinataire peut déclencher l’enregistrement accéléré d’une passe. La préparation, le déplacement du focus et la validation du point ne confirment jamais une suggestion seule.
+- [quick-edit.js](src/core/quick-edit.js) reconstruit le dernier geste sans appliquer les presets actuels. `view.quickEdit` conserve son identifiant, le brouillon suspendu et le champ clavier. La correction transmet les changements au moteur existant, qui conserve l’identité et l’heure du geste.
+- [continuity.js](src/core/continuity.js) examine les gestes adjacents du même échange lors d’un ajout, d’une correction ou d’une suppression. Une passe, une attaque ou un renvoi après réception ou défense de la même équipe, ainsi qu’une attaque après passe, peuvent confirmer `IN_PLAY`. Entre équipes, une tentative de réception ou de défense seule est insuffisante. Il faut un résultat explicite en jeu ou un renvoi direct sur cette tentative.
+- Seuls les nouveaux événements marqués `contextVersion: 1` participent au calcul. Le moteur conserve les résultats manuels, les effacements explicites et les valeurs inconnues explicites. Une déduction porte `fieldSources.outcome = DERIVED`. Le champ `continuation` mémorise l’identifiant du geste justificatif et la provenance du preset précédent pour rétablir celui-ci ou la valeur absente lorsque le lien disparaît. Aucun geste, destinataire, placement, technique ou niveau de qualité ne découle de ce calcul. Les [tests de saisie accélérée](tests/fast-entry.test.js) couvrent aussi le rejeu des anciens journaux.
 
 ### Journal des événements
 
@@ -334,7 +418,7 @@ Décompresser l’archive ZIP. Chaque fichier contient une ligne d’en-tête, m
 
 Les coordonnées facultatives dans `events.csv` sont `originX/Y`, `targetX/Y`, `observedX/Y` et `landingX/Y`, chaque paire étant répartie sur deux colonnes. Elles correspondent aux objets JSON `originPosition`, `targetPosition`, `observedPosition` et `landingPosition`. Les champs suffixés par `Side` et `Zone` indiquent le camp et la zone de chaque repère. Pour une sortie, `targetOut` vaut `true` et `targetZone` reste vide. Une correction de zone efface les anciennes coordonnées de ce repère. Corriger uniquement la qualité les conserve.
 
-Dans `events.csv`, les champs de détail sont exportés avec `qualityScore` (0 à 4), `blockersComplete`, `blockerCount`, `blockTouchId` et `countsAsFault`. Compter les lignes où `countsAsFault` vaut `true` pour éviter de compter deux fois une faute historique. Les lignes brutes, les codes `quality` et les résultats sont préservés.
+Dans `events.csv`, la colonne `fieldSources` contient ce dictionnaire en JSON ou reste vide si la provenance est inconnue. Les champs de détail sont exportés avec `qualityScore` (0 à 4), `blockersComplete`, `blockerCount`, `blockTouchId` et `countsAsFault`. Compter les lignes où `countsAsFault` vaut `true` pour éviter de compter deux fois une faute historique. Les lignes brutes, les codes `quality` et les résultats sont préservés.
 
 Conserver `matchId` dans les jointures entre fichiers provenant de plusieurs matchs. Une copie partage les identifiants internes de son historique avec l’original. Relier `homeLineupId` et `awayLineupId` à `lineups.lineupId`. Pour retrouver un seul joueur, ajouter le poste ou l’identifiant du joueur à la jointure. Les valeurs inconnues restent vides, y compris les scores après un échange inachevé. Un zéro observé reste un zéro.
 
@@ -363,7 +447,7 @@ La fonction `toSvg` utilise 100 unités SVG par mètre. Le filet est à 900 unit
 | Notre filet | 4 | 3 | 2 |
 | Notre fond | 5 | 6 | 1 |
 
-Ces numéros décrivent l’endroit observé. Le poste rotationnel provient séparément de la composition. Les modes `SELECT_ACTOR`, `SELECT_RECIPIENT`, `SELECT_BLOCKERS`, `SELECT_ORIGIN`, `SELECT_DESTINATION`, `SELECT_OBSERVED_POSITION` sont complétés par des modes dédiés à la chute et aux contacts réels. `VIEW_ONLY` désactive la sélection. Les suggestions sont calculées à l’affichage et ne sont jamais exportées comme observations.
+Ces numéros décrivent l’endroit observé. Le poste rotationnel provient séparément de la composition. Les modes `SELECT_ACTOR`, `SELECT_RECIPIENT`, `SELECT_BLOCKERS`, `SELECT_ORIGIN`, `SELECT_DESTINATION`, `SELECT_OBSERVED_POSITION` sont complétés par des modes dédiés à la chute et aux contacts réels. `VIEW_ONLY` désactive la sélection. Un joueur suggéré reste distinct de l’auteur confirmé. Un simple affichage ne crée aucun événement exportable.
 
 Pour la vue Rotation, les coordonnées physiques sont définies par poste dans `positions` de `data/demo.js`. L’interface les associe aux joueurs visibles lors du rendu. Le composant `drawCourt` reçoit les joueurs et les styles de rôle, puis renvoie les marqueurs interactifs. Il ne décide ni de la composition ni des placements. Les pointillés sont des repères graphiques de zones.
 

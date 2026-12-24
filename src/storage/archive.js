@@ -34,7 +34,7 @@ function starters(set) {
 }
 
 // Keep one command per transition instead of repeating all prior rallies for every undo step.
-function commandFor({ type, side, before, after, finalEvent }) {
+function commandFor({ type, side, before, after, finalEvent, inputBefore }) {
   const set = after.set;
   switch (type) {
     case 'action':
@@ -48,7 +48,8 @@ function commandFor({ type, side, before, after, finalEvent }) {
     case 'cause': return { type, endCause: set.endCause };
     case 'point': {
       const { endedAt, tacticalVersion } = set.rallies.at(-1);
-      return { type, side, endedAt, tacticalVersion, nextRallyId: set.rallyId, ...(finalEvent ? { event: finalEvent } : {}) };
+      return { type, side, endedAt, tacticalVersion, nextRallyId: set.rallyId, ...(finalEvent ? { event: finalEvent } : {}),
+        ...(inputBefore ? { inputBefore } : {}) };
     }
     case 'set': return { type, lineups: starters(set), serving: set.firstServing, rallyId: set.rallyId };
     case 'libero':
@@ -144,7 +145,13 @@ function replay(session, step, ids) {
         requireValid(validId(event.eventId) && !ids.has(event.eventId) && validTime(event.timestamp), 'Dernier geste incorrect.');
         ids.add(event.eventId);
       }
-      return validatePoint(session, { rallyId: session.current.set.rallyId, winner: side, finalEvent: event,
+      if (step.inputBefore != null) {
+        const { draft, keyboardField } = step.inputBefore;
+        requireValid(event && draft?.actionType === event.actionType && draft.teamId === event.teamId &&
+          (keyboardField === undefined || typeof keyboardField === 'string'), 'Brouillon du point incorrect.');
+        validateDraft(draft, courtFor(session.current, 'home').map(item => item.player.id));
+      }
+      return validatePoint(session, { rallyId: session.current.set.rallyId, winner: side, finalEvent: event, inputBefore: step.inputBefore,
         confirmReturn: true, endedAt: step.endedAt, nextRallyId: step.nextRallyId, tacticalVersion: step.tacticalVersion }, event);
     default: throw new Error('Opération de match inconnue.');
   }
@@ -189,7 +196,13 @@ export function restoreSession(archive) {
       ids.add(id);
     }
   }
-  if (view.draft != null) validateDraft(view.draft, courtFor(session.current, 'home').map(item => item.player.id));
+  const players = courtFor(session.current, 'home').map(item => item.player.id);
+  if (view.draft != null) validateDraft(view.draft, players);
+  if (view.quickEdit != null) {
+    requireValid(view.draft?.actionType && view.quickEdit.eventId &&
+      view.quickEdit.eventId === session.current.set.events.at(-1)?.eventId, 'Correction en cours invalide.');
+    validateDraft(view.quickEdit.draft, players);
+  }
   requireValid(sameData(session.current, match), 'Le journal ne correspond pas au match fourni.');
   return session;
 }

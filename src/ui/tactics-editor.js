@@ -43,8 +43,8 @@ export function initEditor({ getState, getBook, currentExamples, onSave, onRetur
 
   function route() {
     const editing = ['#tactiques', '#defense-editor'].includes(location.hash);
-    document.querySelector('header').hidden = editing || location.hash === '#matchs';
-    document.querySelector('main').hidden = editing || location.hash === '#matchs';
+    document.querySelector('header').hidden = editing || ['#matchs', '#presets'].includes(location.hash);
+    document.querySelector('main').hidden = editing || ['#matchs', '#presets'].includes(location.hash);
     ui('editor').hidden = !editing;
     if (!editing) {
       drag = null;

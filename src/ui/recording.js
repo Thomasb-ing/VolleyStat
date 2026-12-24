@@ -1,3 +1,5 @@
+import { conflictMessage } from '../core/continuity.js';
+import { isAutomatic } from '../core/field-sources.js';
 import { techniques } from '../../data/techniques.js';
 import { allowsRecipient } from '../core/action-draft.js';
 import { roles } from '../../data/demo.js';
@@ -28,15 +30,16 @@ function observations(event, teams) {
   const pos = event.observedPosition;
   const def = ActionDefinitions[event.actionType];
   const number = id => 'n° ' + teams[event.teamId].players.find(p => p.id === id)?.number;
+  const auto = key => event.fieldSources?.[key] === 'DERIVED' ? ' (déduit)' : isAutomatic(event.fieldSources?.[key]) ? ' (auto)' : '';
   return [
-    techniques[event.actionType]?.[event.technique],
+    event.technique && techniques[event.actionType][event.technique] + auto('technique'),
     event.recipientId && 'Vers ' + number(event.recipientId),
     event.blockerIds?.map(number).join(' + '),
     event.blockTouchId && 'Contact ' + number(event.blockTouchId),
     ...detailKeys.map(key => event[key] && fieldLabels[key] + ' · ' + def.options[key][event[key]]),
     event.teamId === 'home' && typeLabels[event.attackType],
-    event.quality && 'Qualité ' + qualityNumber(event.quality) + ' · ' + def.qualities[event.quality],
-    event.outcome && 'Résultat · ' + def.outcomes[event.outcome],
+    event.quality && 'Qualité ' + qualityNumber(event.quality) + ' · ' + def.qualities[event.quality] + auto('quality'),
+    event.outcome && 'Résultat · ' + def.outcomes[event.outcome] + auto('outcome'),
     event.targetOut && 'Hors terrain',
     event.originZone && 'Départ Z' + event.originZone, event.targetZone && 'Cible Z' + event.targetZone + (event.targetSide === 'away' ? ' adverse' : event.targetSide ? ' chez nous' : ''),
     pos && 'X ' + pos.x + ' m · Y ' + pos.y + ' m', observedText(event, teams.home),
@@ -58,6 +61,11 @@ export function renderHistory(list, state, edit) {
     const title = eventTitle(event);
     const details = node('div', title);
     const info = observations(event, state.teams);
+    const warning = conflictMessage(event, state.set.events[event.sequenceIndex + 1]);
+    if (warning) {
+      row.classList.add('inconsistent');
+      info.unshift('À vérifier · ' + warning);
+    }
     if (member) info.unshift(member.name);
     if (!info.length && !event.teamFault) info.push(opponent ? 'Adversaire' : 'Joueur inconnu');
     details.append(node('small', info.join(' · ')));
@@ -182,6 +190,7 @@ export function openEvent(state, initial, save, remove) {
   more.append(coordinates, node('p', 'X depuis la gauche de l’écran, Y depuis le filet. Laissez les deux champs vides si la position est inconnue.'));
   openPanel('Corriger l’action ' + (initial.sequenceIndex + 1), 'Enregistrer', () => {
     const fields = {
+      fieldSources: initial.fieldSources ?? {},
       teamId: team.value, playerId: player.value || null, actionType: action.value,
       technique: technique.value || null, recipientId: recipient.value || null,
       quality: grade.value || null, outcome: result.value || null,
@@ -274,7 +283,8 @@ export function openJournal(session, reopen) {
     if (set.events.length) body.append(node('strong', 'Échange en cours'));
     for (const event of set.events) {
       const member = teams[event.teamId].players.find(p => p.id === event.playerId);
-      body.append(node('p', [eventTitle(event), member?.name, ...observations(event, teams)].filter(Boolean).join(' · ')));
+      body.append(node('p', [eventTitle(event), member?.name, ...observations(event, teams),
+        conflictMessage(event, set.events[event.sequenceIndex + 1])].filter(Boolean).join(' · ')));
     }
   }
   const list = node('ol', '', 'point-log');
@@ -298,7 +308,8 @@ export function openJournal(session, reopen) {
     for (const event of rally.events) {
       const member = teams[event.teamId].players.find(p => p.id === event.playerId);
       item.append(node('p', [event.sequenceIndex + 1 + '. ' + eventTitle(event),
-        member && 'N° ' + member.number + ' ' + member.name, ...observations(event, teams)].filter(Boolean).join(' · ')));
+        member && 'N° ' + member.number + ' ' + member.name, ...observations(event, teams),
+        conflictMessage(event, rally.events[event.sequenceIndex + 1])].filter(Boolean).join(' · ')));
     }
     list.append(item);
   }

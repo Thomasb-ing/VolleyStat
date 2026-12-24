@@ -50,7 +50,7 @@ Garder le DOM et les accès au stockage hors des calculs de `core`, `tactics` et
 
 - Conserver les commandes permanentes à gauche, le terrain complet au centre et le geste en préparation, l’historique et les points à droite. En portrait, réorganiser les panneaux en conservant toutes les fonctions. Prévoir des cibles de 44 × 44 pixels au minimum et tester le défilement indépendant de l’historique.
 - Réserver le formulaire détaillé aux corrections avancées. Utiliser des boutons français, le clavier et le terrain pour la saisie ordinaire, sans liste de joueurs parallèle ni interaction dépendant du survol.
-- Préparer les sélections avec les fonctions pures de `src/core/action-draft.js`. Garder les champs inconnus à `null`. Ne présélectionner aucune technique, qualité ni issue du geste. Définir les gestes exclusivement dans `ActionDefinitions` de `data/action-definitions.js`. Les fichiers `data/techniques.js` et `data/notation.js` restent des projections de compatibilité.
+- Préparer les sélections avec les fonctions pures de `src/core/action-draft.js`. Garder les champs inconnus à `null`. Limiter les présélections aux presets configurables et en afficher la provenance. Définir les gestes exclusivement dans `ActionDefinitions` de `data/action-definitions.js`. Les fichiers `data/techniques.js` et `data/notation.js` restent des projections de compatibilité.
 - Distinguer strictement le brouillon `view.draft`, les gestes enregistrés `set.events` et les échanges validés `set.rallies`. Sauvegarder le brouillon séparément dans IndexedDB et le JSON. L’exclure des CSV et des indicateurs. Préserver la relecture des anciennes archives.
 - `src/ui/main.js` orchestre la saisie. `src/ui/console.js` présente les options. `src/ui/court.js` dessine les joueurs et les zones sans règle sportive. Conserver la séparation entre placement théorique, destination, chute observée et contact réel.
 - **Enregistrer** ajoute un événement, **Annuler** vide le brouillon et la flèche courbe annule la dernière transition du match. Seules les commandes de point modifient le score pendant la saisie. Ne déduire aucun geste manquant du point ou du plan affiché.
@@ -78,3 +78,22 @@ Garder le DOM et les accès au stockage hors des calculs de `core`, `tactics` et
 - Distinguer `view.keyboardField` du champ et du mode du terrain dans `ActionDraft`. Résoudre les postes à partir des joueurs effectivement en jeu. Une zone saisie par chiffre conserve des coordonnées inconnues. Tester les mêmes observations au clavier, sur le terrain et en saisie mixte.
 - Conserver les préférences clavier dans IndexedDB séparément du match. Protéger les brouillons renseignés lors des changements d’action. Une suggestion seule ne produit jamais un événement. Seule la commande explicite d’attaque adverse ajoute une attaque lors du passage en défense.
 - Appeler la même validation de point pour les boutons et le clavier. Un éventuel `finalEvent` et le point forment une seule transition annulable et rejouable. Tester aussi le refus, la confirmation du retour du libéro, la réouverture et la reprise JSON.
+
+## Presets
+
+- Déclarer les valeurs initiales de chaque geste dans `ActionDefinitions.preset`. Utiliser `prepareDraft` de `src/core/presets.js` pour la console et l’aperçu. Appliquer les priorités dans cet ordre, saisie manuelle, contexte, joueur, geste, puis valeur inconnue. Conserver un effacement volontaire, y compris lors d’un changement d’auteur.
+- Distinguer une option individuelle absente qui hérite de la valeur générale et un `null` explicite qui désactive le champ. Séparer `suggestedActorId` et `actorId`. Ne présélectionner aucune position, aucun participant au contre ni contact réel.
+- Conserver les préférences dans IndexedDB séparément du match. Une configuration seule ne suffit jamais à valider un geste. Réutiliser la validation habituelle après sélection explicite. Le réglage par geste peut remplacer celui du profil.
+- Préserver `fieldSources` dans le brouillon, les événements, les corrections, le JSON et le CSV. Le rejeu doit accepter les anciennes archives sans inventer leur provenance ni consulter les réglages du jour. Tester aussi les rotations et le libéro.
+
+## Saisie accélérée et correction
+
+- Utiliser `nextDraft` et les presets du joueur présent. Garder la suggestion distincte d’une sélection. Pour une passe accélérée, attendre une sélection explicite du destinataire et passer par la même validation au clavier et sur le terrain. Laisser Tab et Maj+Tab parcourir les valeurs préremplies.
+- Corriger le dernier geste avec `src/core/quick-edit.js`, sans appliquer les presets du jour aux observations passées. Conserver le brouillon suspendu dans `view.quickEdit`. Recalculer les suggestions dépendantes en préservant les saisies manuelles et les effacements.
+- Limiter les déductions de `src/core/continuity.js` au résultat en jeu entre gestes adjacents compatibles du même échange. Préserver les observations explicites, signaler les incohérences et rétablir le résultat antérieur si la preuve disparaît. Tester correction, suppression, annulation et rejeu des archives sans `contextVersion`.
+
+## Résultats contextuels et points
+
+- Déclarer les commandes explicites dans `ActionDefinitions.quickResults`. Partager `resultInput` et `submitResult` entre clavier et boutons. Conserver la sélection simple du résultat en mode détaillé et en correction. Une note seule ne valide jamais le point.
+- Utiliser `validatePoint` avec `finalEvent` pour un résultat terminal. Conserver `inputBefore` dans la transition annulable et son rejeu, à l’écart des statistiques. Préserver la protection par identifiant d’échange, les confirmations du libéro et le choix d’un point seul sans attribution.
+- Signaler les notes manuelles incompatibles. Réserver les notes déduites aux correspondances documentées, respecter un effacement volontaire et les réévaluer lors des corrections. Tester les doubles appuis, le décompte des interactions, l’annulation après reprise et la réouverture.

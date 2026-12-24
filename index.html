@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./src/ui/recording.css">
     <link rel="stylesheet" href="./src/ui/library.css">
     <link rel="stylesheet" href="./src/ui/keyboard.css">
+    <link rel="stylesheet" href="./src/ui/presets.css">
     <script type="module" src="./src/ui/main.js"></script>
   </head>
   <body>
@@ -32,6 +33,7 @@
           </div>
         </section>
         <div class="tools">
+          <a id="open-presets" href="#presets">Presets</a>
           <a id="open-matches" href="#matchs">Matchs <small id="save-status" role="status">Ouverture…</small></a>
           <button id="help" aria-label="Raccourcis clavier" title="Raccourcis et assistance" data-icon="keyboard"><small id="current-profile"></small></button>
           <button id="fullscreen" aria-label="Plein écran" title="Plein écran" data-icon="expand"></button>
@@ -114,6 +116,7 @@
         <section class="panel rally" aria-labelledby="rally-title">
           <div class="history-heading">
             <h2 id="rally-title"><span data-icon="history"></span>Échange<span id="count"></span></h2>
+            <button id="quick-edit" hidden>Corriger</button>
             <button id="end-cause" title="Cause de fin d’échange" aria-controls="extra-options">Fin du point</button>
             <button id="reopen" hidden>Rouvrir</button>
             <button id="undo" aria-label="Annuler la dernière saisie" title="Annuler la dernière saisie" aria-keyshortcuts="Control+z Meta+z"><span data-icon="undo"></span></button>
@@ -127,6 +130,39 @@
         </div>
       </aside>
     </main>
+    <section id="presets-page" aria-labelledby="preset-title" hidden>
+      <div class="library-bar">
+        <a href="#match">← Terrain sans enregistrer</a>
+        <div class="library-actions">
+          <button id="preset-reset">Restaurer les valeurs initiales</button>
+          <button id="preset-save" class="primary">Enregistrer</button>
+        </div>
+      </div>
+      <h1 id="preset-title" tabindex="-1">Presets</h1>
+      <p>Choisissez un geste de notre équipe. Les observations manuelles restent prioritaires.</p>
+      <p id="preset-message" role="status"></p>
+      <div id="preset-actions" role="group" aria-label="Geste à configurer"></div>
+      <div class="preset-layout">
+        <div>
+          <section class="panel">
+            <h2>Réglages généraux</h2>
+            <div class="preset-grid" id="preset-general"></div>
+            <p id="preset-validation-help"></p>
+          </section>
+          <section class="panel">
+            <h2>Par joueur</h2>
+            <label>Joueur à personnaliser<select id="preset-player"></select></label>
+            <div class="preset-grid" id="preset-individual"></div>
+            <p id="preset-player-help"></p>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Aperçu du geste</h2>
+          <dl id="preset-preview" aria-live="polite"></dl>
+          <p>Touchez une valeur Auto pour la confirmer, puis une seconde fois pour l’effacer. Aucune zone n’est présélectionnée.</p>
+        </section>
+      </div>
+    </section>
     <section id="matches-page" hidden aria-labelledby="matches-title">
       <div class="library-bar">
         <a href="#match">← Terrain</a>
@@ -205,6 +241,7 @@
       <div id="profiles" role="group" aria-label="Profil de saisie"></div>
       <p id="profile-info"></p>
       <label><input type="checkbox" id="advance"> Avancer après chaque chiffre valide</label>
+      <label><input type="checkbox" id="skip-filled"> Ignorer les champs préremplis en avance automatique</label>
       <label><input type="checkbox" id="auto-save"> Express · enregistrer dès le choix du joueur</label>
       <label><input type="checkbox" id="include-point"> Inclure le geste valide dans le point sans demander</label>
       <p>Par défaut, vous choisissez quoi faire du brouillon avant le point. Une suggestion seule ne compte jamais.</p>

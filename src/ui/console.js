@@ -1,8 +1,10 @@
-import { forManualSave } from '../core/assistance.js';
+import { isAutomatic } from '../core/field-sources.js';
+import { sourceLabels } from './presets.js';
+import { acceptActor, forManualSave } from '../core/assistance.js';
 import { displayKey } from '../core/shortcuts.js';
 import { roles } from '../../data/demo.js';
 import { ActionDefinitions, fieldsFor, choicesFor, blockSizes, opponentOrigins, compactResults, shortLabels } from '../../data/action-definitions.js';
-import { confirmBlockers, observePosition, pickPlayer, createDraft, destinationSide, focusField, readyToRecord, toggleCollective, toggleOption } from '../core/action-draft.js';
+import { confirmBlockers, observePosition, createDraft, destinationSide, focusField, readyToRecord, toggleCollective, toggleOption } from '../core/action-draft.js';
 import { button, control, node } from './dialog.js';
 import { eventLabels, causeLabels } from './recording.js';
 import { icon } from './icons.js';
@@ -32,7 +34,7 @@ function instruction(draft, suggestion) {
   return ActionDefinitions[draft.actionType].instruction;
 }
 
-function group(parent, label, entries, handler, selected, key, shortcuts, bindings) {
+function group(parent, label, entries, handler, selected, key, shortcuts, bindings, source) {
   if (!entries.length) return;
   const wrapper = node('div', '', 'option-group');
   const buttons = node('div', '', 'choices-row');
@@ -57,15 +59,54 @@ function group(parent, label, entries, handler, selected, key, shortcuts, bindin
       item.title = text;
       item.setAttribute('aria-label', item.dataset.digit + ' · ' + text);
     }
+    if (value === selected && isAutomatic(source)) {
+      item.dataset.source = source;
+      const hint = 'Auto · ' + sourceLabels[source];
+      item.title = text + ' · ' + hint;
+      item.setAttribute('aria-label', item.getAttribute('aria-label') + ' · ' + hint);
+    }
     buttons.append(item);
   }
   const currentLabel = entries.find(([value]) => value === selected)?.[1];
-  wrapper.append(node('h3', currentLabel && ['quality', 'outcome'].includes(key) ? label + ' · ' + currentLabel : label), buttons);
+  const heading = node('h3', currentLabel && ['quality', 'outcome'].includes(key) ? label + ' · ' + currentLabel : label);
+  if (currentLabel && isAutomatic(source)) heading.append(node('small', 'Auto', 'auto-label'));
+  wrapper.append(heading, buttons);
   parent.append(wrapper);
 }
 
+function resultButtons(def, draft, bindings, enabled, submit) {
+  const section = node('div', '', 'quick-results');
+  const title = node('h3', 'Valider le geste');
+  if (draft.outcome) {
+    title.append(' · ' + (compactResults[draft.outcome] ?? def.outcomes[draft.outcome]));
+    if (isAutomatic(draft.fieldSources?.outcome)) title.append(node('small', 'Auto', 'auto-label'));
+  }
+  const row = node('div', '', 'result-row');
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', 'Enregistrer avec ce résultat');
+  for (const [key, result] of Object.entries(def.quickResults)) {
+    const keys = bindings['result:' + key];
+    const effect = result.winner === 'home' ? 'Point gagné' : result.winner ? 'Point perdu' : 'Continuer';
+    const item = button('', event => {
+      if (event.detail <= 1) submit(key, draft);
+    });
+    item.dataset.result = key;
+    item.dataset.winner = result.winner ?? 'none';
+    item.disabled = !enabled;
+    item.title = result.label + ' · ' + effect + ' (' + keys.map(displayKey).join(' / ') + ')';
+    item.setAttribute('aria-label', result.label + ' · ' + effect);
+    item.setAttribute('aria-keyshortcuts', keys.join(' '));
+    const caption = node('small', result.winner === 'home' ? 'Nous +1' : result.winner ? 'Adv. +1' : 'Suite');
+    caption.prepend(node('b', displayKey(keys[0]).replace('Maj+', '⇧')));
+    item.append(node('span', result.label), caption);
+    row.append(item);
+  }
+  section.append(title, row);
+  return section;
+}
+
 /** Button-only entry panel. Rendering never writes a match event. */
-export function initConsole({ update, select, cancel, save, changeCause, notify, opponent, settings }) {
+export function initConsole({ update, select, cancel, save, submitResult, changeCause, notify, opponent, settings }) {
   const panel = control('draft-options');
   const extra = control('extra-options');
   const actor = control('actor');
@@ -114,8 +155,8 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
     }
   }
 
-  function render(draft, players, set, suggestion, keyboardField, awaitingAttack) {
-    previousDraft = [draft, players, set, suggestion, keyboardField, awaitingAttack];
+  function render(draft, players, set, suggestion, keyboardField, awaitingAttack, editing, accelerated) {
+    previousDraft = [draft, players, set, suggestion, keyboardField, awaitingAttack, editing, accelerated];
     const focused = document.activeElement;
     const { actionType: type, teamId, actorId, activeField } = draft;
     const other = teamId === 'away';
@@ -130,6 +171,8 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
     const title = control('draft-title');
     title.textContent = done ? 'Set terminé' : eventLabels[type] ?? 'Action';
     title.classList.toggle('away-title', other);
+    control('console').classList.toggle('correcting', editing);
+    control('cancel-draft').textContent = editing ? 'Abandonner' : 'Annuler';
     actor.hidden = !type || done;
     actor.disabled = other;
     actor.replaceChildren();
@@ -140,21 +183,25 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
       badge.style.color = role.ink || 'white';
       actor.append(badge, role.label);
       if (type === 'SET') actor.append(node('span', 'Changer le passeur'));
+    } else if (suggestion && activeField !== 'actor') {
+      actor.append(node('b', suggestion.number), node('span', type === 'SET' ? 'Changer le passeur' :
+        type === 'SERVICE' ? 'Changer le serveur' : 'Changer le joueur'));
     } else if (suggestion && activeField === 'actor') {
       actor.textContent = 'Utiliser le n° ' + suggestion.number;
     } else if (participants) {
       actor.textContent = draft.blockerIds?.length > 3 ? draft.blockerIds.length + ' participants' : draft.blockerIds?.map(label).join(' + ') || 'Contreurs';
     } else actor.textContent = other ? 'Adversaire' : draft.teamFault ? 'Équipe' : 'Choisir le joueur';
+    actor.classList.toggle('preset-actor', Boolean(suggestion));
     actor.setAttribute('aria-label', 'Auteur · ' + actor.textContent);
     actor.onclick = () => {
       drawer = null;
-      if (suggestion && activeField === 'actor') return update(pickPlayer(draft, suggestion.id));
+      if (suggestion && activeField === 'actor') return update(acceptActor(draft, suggestion));
       update(participants ? focusField(draft, 'blockers') : focusField({ ...draft, teamFault: null }, 'actor'));
     };
     actor.setAttribute('aria-pressed', Boolean(actorId || draft.blockerIds?.length));
     const manual = forManualSave(draft, suggestion);
     control('record').disabled = done || Boolean(drawer) || !readyToRecord(manual);
-    control('record-label').textContent = manual !== draft ? 'Enregistrer n° ' + suggestion.number : 'Enregistrer';
+    control('record-label').textContent = editing ? 'Corriger' : manual !== draft ? 'Enregistrer n° ' + suggestion.number : 'Enregistrer';
     control('field-label').textContent = done ? '' : def?.labels[keyboardField] ?? '';
     control('console').dataset.profile = settings.profile;
     control('console').dataset.field = keyboardField;
@@ -164,13 +211,20 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
     control('record').classList.toggle('current-field', keyboardField === 'record');
     control('cancel-draft').disabled = done || (!type && !drawer);
     for (const item of document.querySelectorAll('[data-attack]')) {
-      item.disabled = done;
+      item.disabled = done || editing;
       item.setAttribute('aria-pressed', other && draft.attackType === item.dataset.attack);
     }
-    control('extra-event').disabled = cause.disabled = done;
+    control('extra-event').disabled = cause.disabled = done || editing;
     cause.textContent = causeLabels[set.endCause] || 'Fin du point';
     cause.setAttribute('aria-pressed', Boolean(set.endCause));
     control('hint').textContent = done ? 'Set terminé' : awaitingAttack ? 'Choisissez l’attaque adverse ou un autre geste' : instruction(draft, suggestion);
+    if (!done && suggestion && activeField === 'destination') {
+      control('hint').textContent = eventLabels[type] + ' du ' + label(suggestion.id) + ' · ciblez ou validez';
+    }
+    if (!done && type === 'SET' && activeField === 'recipient' && !draft.recipientId && (suggestion || actorId)) {
+      control('hint').textContent = 'Passe du ' + label(actorId ?? suggestion.id) +
+        (accelerated ? ' · touchez le destinataire pour enregistrer' : ' · choisissez le destinataire');
+    }
     renderDrawer(draft, set.endCause);
     if (drawer) return;
     panel.replaceChildren();
@@ -211,7 +265,7 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
       if (Object.keys(choices).length) {
         const name = def.labels[key];
         const keys = def.shortcuts[key] ?? Object.fromEntries(Object.keys(choices).map((code, index) => [index + 1, code]));
-        group(main ? panel : details, name, Object.entries(choices), option(key), draft[key], key, keys, settings.bindings);
+        group(main ? panel : details, name, Object.entries(choices), option(key), draft[key], key, keys, settings.bindings, draft.fieldSources?.[key]);
       } else if (key === 'teamFault') {
         field(parent, key, def.labels[key], () => update(toggleCollective(draft)), Boolean(draft.teamFault));
       } else if (key === 'blockersComplete') {
@@ -228,7 +282,12 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
         if (key === 'observedPosition' && pos) parent.append(button('Effacer la position', () => update(observePosition(draft, null))));
       }
     }
-    for (const key of primary) renderField(key, true);
+    const quick = !other && !editing && Object.keys(def.quickResults).length > 0;
+    for (const key of primary) {
+      if (quick && key === 'outcome') continue;
+      renderField(key, true);
+    }
+    if (quick) panel.append(resultButtons(def, draft, settings.bindings, readyToRecord(manual), submitResult));
     const more = button('Plus de détails', event => {
       expanded = !expanded;
       details.scrollTop = 0;
@@ -245,6 +304,10 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
       const value = choicesFor(type, key, teamId)[draft[key]];
       return value && (['YES', 'NO'].includes(draft[key]) ? def.labels[key] + ' ' + value.toLowerCase() : value);
     }).filter(Boolean);
+    if (settings.profile === 'EXPRESS' && !expanded) {
+      const auto = primary.filter(key => isAutomatic(draft.fieldSources?.[key])).map(key => choicesFor(type, key)[draft[key]]);
+      if (auto.length) selected.unshift('Auto · ' + auto.join(' · '));
+    }
     const retired = def.legacyTechniques[draft.technique];
     if (retired) selected.unshift('Ancienne technique · ' + retired);
     if (selected.length) {
@@ -253,6 +316,7 @@ export function initConsole({ update, select, cancel, save, changeCause, notify,
     }
     details.replaceChildren();
     if (expanded) {
+      if (quick && primary.includes('outcome')) renderField('outcome', false);
       for (const key of secondaryKeys) renderField(key, false);
       if (retired) secondary.append(button('Retirer « ' + retired + ' »', () => update({ ...draft, technique: null })));
       details.append(secondary);

@@ -10,7 +10,7 @@ const columns = {
   matches: 'matchId schemaVersion createdAt updatedAt copyOf homeTeamId homeName awayTeamId awayName homeSets awaySets winner currentSetId rules',
   sets: 'matchId setId setNumber target firstServing serving homeScore awayScore winner homeTurn awayTurn',
   rallies: contextFields + ' timestamp endedAt tacticalVersion',
-  events: contextFields + ' eventId sequenceIndex timestamp teamId playerId actionType rotationalPosition tacticalRole tacticalFormationId tacticalVersion originZone originX originY targetZone targetX targetY targetOut landingSide landingX landingY observedZone observedSide observedX observedY quality outcome technique recipientId blockerIds teamFault originSide targetSide attackType landingZone touchedBy contactEventId qualityScore blockersComplete blockerCount blockTouchId countsAsFault ' + detailKeys.join(' '),
+  events: contextFields + ' eventId sequenceIndex timestamp teamId playerId actionType rotationalPosition tacticalRole tacticalFormationId tacticalVersion originZone originX originY targetZone targetX targetY targetOut landingSide landingX landingY observedZone observedSide observedX observedY quality outcome technique recipientId blockerIds teamFault originSide targetSide attackType landingZone touchedBy contactEventId qualityScore blockersComplete blockerCount blockTouchId countsAsFault fieldSources ' + detailKeys.join(' '),
   lineups: 'matchId setId rallyId lineupId snapshotKind teamId turn rotation rotationalPosition row starterId regularId playerId tacticalRole libero',
   tactical_formations: 'matchId tacticalFormationId tacticalVersion phase rotation attackType variant active preferred plan',
 };
@@ -86,6 +86,7 @@ export function matchTables(archive) {
       tables.rallies.push({ ...context, timestamp, endedAt, tacticalVersion });
       for (const event of rally.events) {
         tables.events.push({ ...context, ...event, ...observationStats(event, rally.events[event.sequenceIndex - 1]), blockerIds: event.blockerIds?.join('|'),
+          fieldSources: JSON.stringify(event.fieldSources),
           originX: event.originPosition?.x, originY: event.originPosition?.y,
           targetX: event.targetPosition?.x, targetY: event.targetPosition?.y,
           landingX: event.landingPosition?.x, landingY: event.landingPosition?.y,

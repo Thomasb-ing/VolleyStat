@@ -1,3 +1,4 @@
+import { isAutomatic, manualValue, validateSources } from './field-sources.js';
 import { techniques } from '../../data/techniques.js';
 import { ActionDefinitions, choicesFor, detailKeys, requiredTargetSide, validAttackType } from '../../data/action-definitions.js';
 import { coordinates, validateSelection, zoneAt } from './spatial.js';
@@ -11,6 +12,8 @@ import { requireValid } from './rotation.js';
  * @property {import('./events.js').ActionType|null} actionType
  * @property {Side} teamId
  * @property {string|null} actorId
+ * @property {string|null} [suggestedActorId] A hint, never a confirmed actor.
+ * @property {import("./presets.js").FieldSources} [fieldSources] Explicit clears are MANUAL.
  * @property {string|null} recipientId
  * @property {string[]|null} blockerIds
  * @property {true|null} blockersComplete Confirmed by the observer
@@ -99,7 +102,8 @@ export function destinationSide(draft) {
 export function toggleOption(draft, field, value) {
   const choices = choicesFor(draft.actionType, field, draft.teamId);
   requireValid(typeof value === 'string' && Object.hasOwn(choices, value), 'Option incompatible avec le geste.');
-  const next = { ...draft, [field]: draft[field] === value ? null : value };
+  const remove = draft[field] === value && !isAutomatic(draft.fieldSources?.[field]);
+  const next = manualValue(draft, field, remove ? null : value);
   if (field === 'outcome' && next.outcome === 'NO_CONTACT') {
     requireValid(!draft.blockTouchId, 'Retirez le contact réel avant de choisir une tentative sans contact.');
     if (draft.teamId === 'home') return focusField(next, 'blockers');
@@ -149,11 +153,17 @@ export function pickPlayer(draft, id) {
   }
   const mainFields = ActionDefinitions[draft.actionType].primaryFields;
   if (draft.interactionMode === 'SELECT_RECIPIENT') {
-    requireValid(id !== draft.actorId, 'Sélectionnez un coéquipier.');
-    return focusField({ ...draft, recipientId: draft.recipientId === id ? null : id }, draft.actorId ? 'recipient' : 'actor');
+    const passer = draft.actionType === 'SET' && draft.suggestedActorId;
+    requireValid(id !== draft.actorId && id !== passer, 'Sélectionnez un coéquipier ou changez le passeur.');
+    const next = manualValue(draft, 'recipientId', draft.recipientId === id ? null : id);
+    if (passer && next.recipientId) {
+      next.actorId = passer;
+      next.suggestedActorId = null;
+    }
+    return focusField(next, next.actorId ? 'recipient' : 'actor');
   }
   requireValid(draft.interactionMode === 'SELECT_ACTOR', 'Choisissez le champ auteur.');
-  const next = { ...draft, actorId: id, teamFault: null, recipientId: draft.recipientId === id ? null : draft.recipientId };
+  const next = { ...manualValue(draft, 'actorId', id), suggestedActorId: null, teamFault: null, recipientId: draft.recipientId === id ? null : draft.recipientId };
   if (mainFields.includes('recipient')) return focusField(next, 'recipient');
   if (mainFields.includes('destination')) return focusField(next, 'destination');
   return focusField(next, 'actor');
@@ -188,7 +198,7 @@ export function pickLocation(draft, point) {
   }
   if (field === 'landing') return { ...draft, landingZone: point?.zone ?? null, landingPosition: coordinates(point) };
   const next = { ...draft, [field]: point && { ...point } };
-  if (draft.teamId === 'home' && !readyToRecord(next)) return focusField(next,
+  if (draft.teamId === 'home' && !readyToRecord(next) && !draft.suggestedActorId) return focusField(next,
     ActionDefinitions[draft.actionType].validation.actor === 'participants' ? 'blockers' : 'actor');
   if (draft.actorId && ActionDefinitions[draft.actionType].primaryFields.includes('recipient')) return focusField(next, 'recipient');
   return next;
@@ -228,11 +238,17 @@ export function draftInput(draft) {
   const { teamId, actorId, actionType, technique, quality, outcome, recipientId, origin, destination,
     observedPosition, blockerIds, teamFault, attackType, landingZone, touchedBy } = draft;
   const details = Object.fromEntries(Object.keys(emptyDetails).map(key => [key, draft[key] ?? null]));
-  return { ...details, teamId, playerId: actorId, actionType, technique, quality, outcome, recipientId, teamFault,
+  const input = { ...details, teamId, playerId: actorId, actionType, technique, quality, outcome, recipientId, teamFault,
     originZone: origin?.zone ?? null, originSide: origin?.side ?? null, targetZone: destination?.zone ?? null,
     targetSide: destination?.side ?? null, observedPosition: observedPosition && { ...observedPosition },
     originPosition: coordinates(origin), targetPosition: coordinates(destination), targetOut: destination?.out ?? null,
     landingPosition: coordinates(draft.landingPosition), blockerIds: blockerIds && [...blockerIds], attackType, landingZone, touchedBy };
+  const { actorId: actorSource, ...fieldSources } = draft.fieldSources ?? {};
+  for (const [field, value] of Object.entries(input)) {
+    if (value != null) fieldSources[field] ??= 'MANUAL';
+  }
+  if (actorId && actorSource) fieldSources.playerId = actorSource;
+  return { ...input, fieldSources };
 }
 
 /** Validate a partial selection independently of the stricter rules for committing a gesture.
@@ -241,6 +257,8 @@ export function validateDraft(draft, playerIds) {
   const valid = condition => requireValid(condition, 'Brouillon de saisie incorrect.');
   valid(draft && typeof draft === 'object');
   draft = restoreDraft(draft);
+  validateSources(draft.fieldSources);
+  valid(draft.suggestedActorId == null || (!draft.actorId && draft.teamId === 'home' && playerIds.includes(draft.suggestedActorId)));
   const { actionType, teamId, actorId, recipientId, blockerIds, teamFault, activeField, attackType } = draft;
   const empty = createDraft(actionType, teamId);
   valid(Object.keys(empty).every(key => Object.hasOwn(draft, key)));

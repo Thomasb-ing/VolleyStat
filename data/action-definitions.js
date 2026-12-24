@@ -17,6 +17,13 @@ const fault = { FAULT: 'Faute' };
 const winner = { WINNER: 'Point gagnant' };
 const unknown = { UNKNOWN: 'Inconnu' };
 const direct = { DIRECT_RETURN: 'Retour direct' };
+/** @typedef {{label:string,outcome:string|null,winner:'home'|'away'|null,grade?:string,explicitGrade?:boolean}} QuickResult
+ * A result command explicitly saves a gesture. A null winner leaves the rally open.
+ */
+const inPlay = { label: 'Ballon en jeu', outcome: 'IN_PLAY', winner: null };
+const won = { label: 'Point gagnant', outcome: 'WINNER', winner: 'home' };
+const lost = { label: 'Faute directe', outcome: 'FAULT', winner: 'away', grade: 'FAULT' };
+const commonResults = { win: won, loss: lost, play: inPlay };
 export const compactResults = { IN_PLAY: 'En jeu', DIRECT_RETURN: 'Renvoi', WINNER: 'Gagnant',
   BLOCKED_POINT: 'Contrée', SLOWED: 'Ralenti', NO_CONTACT: 'Sans contact' };
 export const shortLabels = {
@@ -44,6 +51,7 @@ export const fieldLabels = {
  * @property {Record<string,string>} legacyTechniques Readable, never offered as new observations
  * @property {Record<string,string>} qualities
  * @property {Record<string,string>} outcomes
+ * @property {Record<string,QuickResult>} quickResults
  * @property {Record<string,Record<string,string>>} options
  * @property {string[]} primaryFields
  * @property {string[]} secondaryFields
@@ -52,6 +60,7 @@ export const fieldLabels = {
  * @property {Record<string,Record<string,string>>} opponentOptions
  * @property {Record<string,string>} labels
  * @property {Record<string,Record<string,string>>} shortcuts Digit to stable code for each option group
+ * @property {{technique?:string,quality?:string,outcome?:string}} preset Initial home preset.
  * @property {string[]} keyboardOrder
  * @property {Record<string,string>} courtModes
  * @property {{actor:string,targetSide?:string,suggest?:string,maxBlockers?:number,preventDuplicate?:boolean}} validation
@@ -67,7 +76,7 @@ function define(id, code, label, shortcut, instruction, spec) {
   const secondaryFields = [...Object.keys(details), ...secondary, 'origin'];
   return {
     id, code, label, shortcut, instruction, techniques, legacyTechniques, qualities, outcomes, options,
-    homeFields, opponentOptions, labels: { ...fieldLabels, ...labels },
+    quickResults: spec.quickResults ?? {}, preset: spec.preset ?? {}, homeFields, opponentOptions, labels: { ...fieldLabels, ...labels },
     shortcuts: {
       outcome: Object.fromEntries(Object.keys(outcomes).map((value, i) => [i + 1, value])),
       technique: Object.fromEntries(Object.keys(techniques).map((value, i) => [i + 1, value])),
@@ -82,6 +91,8 @@ function define(id, code, label, shortcut, instruction, spec) {
 /** @type {Record<string,ActionDefinition>} */
 export const ActionDefinitions = {
   SERVICE: define('SERVICE', 'serve', 'Service', 'S', 'Sélectionnez le serveur', {
+    quickResults: { win: { ...won, label: 'Ace', outcome: 'ACE' }, loss: { ...lost, label: 'Faute' }, play: inPlay },
+    preset: { outcome: 'IN_PLAY' },
     keyboardOrder: 'actor technique quality destination'.split(' '),
     techniques: { FLOAT: 'Flottant', TOPSPIN: 'Smashé lifté', FLAT: 'Tendu', OTHER: 'Autre' },
     legacyTechniques: { JUMP_FLOAT: 'Sauté flottant', JUMP: 'Smashé', UNDERHAND: 'Cuillère' },
@@ -91,6 +102,8 @@ export const ActionDefinitions = {
     validation: { suggest: 'server', targetSide: 'away' },
   }),
   RECEPTION: define('RECEPTION', 'receive', 'Réception', 'R', 'Sélectionnez le réceptionneur', {
+    quickResults: { play: inPlay, loss: lost },
+    preset: { technique: 'FOREARM', quality: 'POSITIVE', outcome: 'IN_PLAY' },
     keyboardOrder: 'actor technique quality'.split(' '),
     techniques: { FOREARM: 'Manchette', TEN_FINGERS: 'Dix doigts', OTHER: 'Autre' },
     legacyTechniques: { ...oldHands, ONE_HAND: 'Une main' },
@@ -99,6 +112,8 @@ export const ActionDefinitions = {
     homeFields: ['recipient'], secondary: ['observedPosition', 'destination', 'recipient'], modes: { recipient: 'SELECT_RECIPIENT', observedPosition: 'SELECT_OBSERVED_POSITION' },
   }),
   SET: define('SET', 'set', 'Passe', 'P', 'Sélectionnez le passeur', {
+    quickResults: commonResults,
+    preset: { technique: 'TEN_FINGERS', quality: 'PERFECT', outcome: 'IN_PLAY' },
     keyboardOrder: 'actor recipient technique quality'.split(' '),
     techniques: { TEN_FINGERS: 'Dix doigts', FOREARM: 'Manchette', ONE_HAND: 'Une main', OTHER: 'Autre' },
     legacyTechniques: { ...oldHands, JUMP: 'En suspension' },
@@ -111,16 +126,26 @@ export const ActionDefinitions = {
     }, secondary: ['destination'],
   }),
   ATTACK: define('ATTACK', 'attack', 'Attaque', 'A', 'Sélectionnez l’attaquant', {
+    quickResults: {
+      win: { ...won, label: 'Attaque gagnante', grade: 'PERFECT' }, loss: lost,
+      other: { ...lost, label: 'Contrée perdante', outcome: 'BLOCKED_POINT' }, play: inPlay,
+    },
+    preset: { technique: 'HIT', outcome: 'IN_PLAY' },
     keyboardOrder: 'actor technique quality destination'.split(' '),
     techniques: { HIT: 'Frappée', ROLL_SHOT: 'Enroulée', TIP: 'Feinte ou bidouille', OTHER: 'Autre' },
     legacyTechniques: { SPIKE: 'Smash', ROLL: 'Placée', WIPE: 'Block-out' },
     grades: ['Échec terminal', 'Adversaire avantagé', 'Neutre', 'Adversaire mis en difficulté', 'Point gagnant'],
     outcomes: { ...winner, FAULT: 'Faute directe', BLOCKED_POINT: 'Contrée pour un point adverse', ...play, ...unknown },
-    fields: ['destination'], validation: { suggest: 'recipient', targetSide: 'away' }, details: { attackType: attackOrigins },
+    fields: ['destination'], validation: { suggest: 'recipient', targetSide: 'away' }, details: { attackType: { ...attackOrigins, SETTER_DUMP: 'Deuxième main' } },
     opponentOptions: { attackType: opponentOrigins },
     opponentFields: ['landing', 'touch'], modes: { touch: 'SELECT_CONTACT', landing: 'SELECT_LANDING' },
   }),
   DIG: define('DIG', 'dig', 'Défense', 'D', 'Sélectionnez le défenseur', {
+    quickResults: {
+      other: { ...inPlay, label: 'Défense exploitable', grade: 'NEUTRAL', explicitGrade: true },
+      loss: { ...lost, label: 'Défense ratée' }, play: { ...inPlay, label: play.IN_PLAY },
+    },
+    preset: { technique: 'FOREARM', quality: 'NEUTRAL', outcome: 'IN_PLAY' },
     keyboardOrder: 'actor technique quality'.split(' '),
     techniques: hands, legacyTechniques: { ...oldHands, DIVE: 'Plongeon' },
     grades: ['Faute', 'Négative', 'Exploitable', 'Positive', 'Parfaite'],
@@ -128,6 +153,10 @@ export const ActionDefinitions = {
     homeFields: ['recipient'], secondary: ['observedPosition', 'destination', 'recipient'], modes: { recipient: 'SELECT_RECIPIENT', observedPosition: 'SELECT_OBSERVED_POSITION' },
   }),
   BLOCK: define('BLOCK', 'block', 'Contre', 'C', 'Sélectionnez les contreurs', {
+    quickResults: {
+      win: { ...won, label: 'Contre gagnant' }, loss: { ...lost, label: 'Faute de contre' },
+      other: { label: 'Ballon ralenti', outcome: 'SLOWED', winner: null }, play: inPlay,
+    },
     keyboardOrder: 'blockers outcome'.split(' '),
     techniques: { ACTIVE: 'Offensif', SOFT: 'Amorti' },
     grades: ['Échec', 'Défavorable', 'Neutre', 'Favorable', 'Optimal'],
@@ -138,12 +167,15 @@ export const ActionDefinitions = {
     validation: { actor: 'participants', maxBlockers: 6 },
   }),
   FREE_BALL: define('FREE_BALL', 'free', 'Free ball', 'F', 'Sélectionnez le joueur', {
+    quickResults: commonResults,
+    preset: { technique: 'FOREARM', outcome: 'IN_PLAY' },
     keyboardOrder: 'actor technique destination'.split(' '),
     techniques: hands, legacyTechniques: oldHands,
     grades: ['Faute', 'Facile', 'Neutre', 'Gênant', 'Optimal'],
     outcomes: { ...play, ...winner, ...fault }, fields: ['destination'], opponentFields: ['landing', 'touch'], modes: { touch: 'SELECT_CONTACT', landing: 'SELECT_LANDING' },
   }),
   FAULT: define('FAULT', 'fault', 'Faute', 'X', 'Sélectionnez le joueur ou la faute d’équipe', {
+    quickResults: { loss: { label: 'Valider la faute', winner: 'away', outcome: null } },
     keyboardOrder: 'actor technique'.split(' '),
     techniques: { NET: 'Filet', ROTATION: 'Rotation', ILLEGAL_CONTACT: 'Contact irrégulier',
       CROSSING: 'Franchissement', OTHER: 'Autre' },

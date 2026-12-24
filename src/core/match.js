@@ -247,8 +247,11 @@ export function reopenLastRally(session) {
   return event ? logEvent(previous, event, event) : previous;
 }
 
+/** @typedef {{draft:import('./action-draft.js').ActionDraft, keyboardField?:string}} InputBefore
+ * Optional undo data kept outside the rally and its observations.
+ */
 /** Idempotent command for UI, including deferred libero confirmation.
- * @param {MatchSession} session @param {{rallyId:string, winner:Side, confirmReturn?:boolean, tacticalVersion?:string|null, finalEvent?:import('./events.js').EventInput}} command
+ * @param {MatchSession} session @param {{rallyId:string, winner:Side, confirmReturn?:boolean, tacticalVersion?:string|null, finalEvent?:import('./events.js').EventInput, inputBefore?:InputBefore}} command
  * @param {import('./events.js').GameEvent} [identity] Only for archive replay. */
 export function validatePoint(session, command, identity) {
   requireValid(command.rallyId, 'Identifiant d’échange manquant.');
@@ -258,6 +261,7 @@ export function validatePoint(session, command, identity) {
   const staged = logEvent(session, command.finalEvent, identity);
   const scored = awardPoint(staged, command.winner, command);
   const point = { ...scored.previous.at(-1), before: session.current, finalEvent: staged.current.set.events.at(-1) };
+  if (command.inputBefore) point.inputBefore = command.inputBefore;
   return { current: scored.current, previous: [...session.previous, point] };
 }
 

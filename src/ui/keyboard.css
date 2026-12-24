@@ -55,3 +55,6 @@
 #console[data-profile=EXPRESS]:not(.expanded) .draft-fields { flex-wrap: nowrap; }
 #gesture-details .choices-row button[data-digit] { gap: 5px; }
 #gesture-details .choices-row button[data-digit] b { font-size: 11px; opacity: .8; }
+#console[data-profile=EXPRESS]:not(.expanded):has(.quick-results) {
+  height: clamp(282px, 37vh, 336px);
+}

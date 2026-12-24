@@ -348,3 +348,55 @@
 .key-switch input { width: 22px; height: 22px; }
 #actor span { font-size: 12px; color: var(--blue); }
 #dialog-body .block-list { flex-wrap: wrap; }
+
+#quick-edit { color: #174fca; background: #edf3ff; border-color: #bfceef; }
+#console.correcting { outline: 2px solid #ae600a; outline-offset: -2px; }
+#console.correcting #draft-title::before {
+  content: "Correction";
+  display: block;
+  color: #8d4a0d;
+  font-size: 12px;
+}
+#console.correcting + #gesture-details + .rally #history li:last-child { background: #fff3da; }
+#history .inconsistent small { color: #9e381b; }
+#history .inconsistent button { background: #fff1e8; }
+#console #actor.preset-actor b { background: #174fca; color: white; }
+@media (max-width: 1330px) {
+  .history-heading:has(#quick-edit:not([hidden])) h2 > span:first-child { display: none; }
+  .history-heading:has(#quick-edit:not([hidden])) { gap: 4px; }
+  .history-heading:has(#quick-edit:not([hidden])) button { padding: 3px 6px; font-size: 12px; }
+}
+
+/* Explicit result commands are distinct from the editable outcome options. */
+.quick-results { display: flex; flex-direction: column; gap: 4px; }
+.quick-results h3 { margin: 0; color: #485e7b; font-size: clamp(13px, 1vw, 16px); }
+.result-row { flex: 1; display: flex; gap: 4px; }
+.result-row button {
+  flex: 1 1 0; min-width: 44px; min-height: 56px; padding: 4px 2px; gap: 4px;
+  flex-direction: column; justify-content: space-between; line-height: 1.12;
+  font-size: clamp(12px, 1vw, 15px); color: #17488f; background: #eaf2ff; border-color: #b7cff8;
+  touch-action: manipulation;
+}
+.result-row button span { flex: 1; display: grid; align-items: center; }
+.result-row [data-winner=home] { color: #006448; background: #ddf8ee; border-color: #89d3b9; }
+.result-row [data-winner=away] { color: #9c1e39; background: #ffedf0; border-color: #f0b2c0; }
+.result-row button small { display: flex; align-items: center; gap: 3px; font-size: 11px; }
+.result-row button b { border-radius: 4px; padding: 2px 3px; background: #ffffffc9; }
+.result-row button:disabled { opacity: .7; }
+@media (max-width: 1040px) {
+  .result-row button small { font-size: 10px; }
+  .result-row button b { padding-inline: 1px; }
+}
+@media (min-width: 731px) and (max-height: 657px) {
+  .quick-results { order: -1; }
+}
+@media (min-width: 731px) and (max-width: 1100px) and (orientation: portrait) {
+  #console { gap: 4px; padding-bottom: 6px; }
+  #draft-options { gap: 3px; }
+  .draft-fields { padding-top: 3px; }
+}
+@media (min-width: 731px) and (max-height: 880px) and (orientation: landscape) {
+  #draft-options:has(.quick-results) { gap: 3px; }
+  #draft-options:has(.quick-results) .option-group, .quick-results { gap: 2px; }
+  #draft-options:has(.quick-results) .draft-fields { padding-top: 4px; }
+}

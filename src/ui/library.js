@@ -243,10 +243,11 @@ export function createLibrary({ capture, restore, create, reset, notify }) {
     }
   });
   // Device settings are shared by matches, independent of the active match revision.
-  async function keyboardPreferences(settings) {
-    if (!settings) return db?.preference('keyboard');
+  async function preferences(key, settings) {
+    if (!settings) return db?.preference(key);
     if (!db) throw new Error('IndexedDB indisponible.');
-    return db.savePreference('keyboard', settings);
+    return db.savePreference(key, settings);
   }
-  return { init, route, save, keyboardPreferences };
+  return { init, route, save, keyboardPreferences: value => preferences('keyboard', value),
+    presetPreferences: value => preferences('presets', value) };
 }

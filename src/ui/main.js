@@ -1,5 +1,10 @@
+import { conflictMessage } from '../core/continuity.js';
+import { resultInput } from '../core/results.js';
+import { changeCorrectionType, correctionDraft, correctionPatch } from '../core/quick-edit.js';
+import { anticipateNext, prepareDraft, presets } from '../core/presets.js';
+import { initPresetsPage } from './presets.js';
 import { ActionDefinitions, fieldsFor } from '../../data/action-definitions.js';
-import { afterSelection, autoRecord, clearField, firstField, forManualSave, hasInput, inputDigit, moveField, pointDecision, selectField } from '../core/assistance.js';
+import { acceptActor, afterSelection, autoSaveEnabled, nextDraft, refreshSelection, autoRecord, clearField, firstField, forManualSave, hasInput, inputDigit, moveField, pointDecision, selectField } from '../core/assistance.js';
 import { displayKey, preferences } from '../core/shortcuts.js';
 import { askDraft, initKeyboardHelp, listenForCommands } from './keyboard.js';
 import { actions, demo, positions, roles } from '../../data/demo.js';
@@ -7,7 +12,7 @@ import { undo } from '../core/rally.js';
 import { correctEvent, courtFor, createMatch, LiberoReturnRequired, logEvent, removeEvent, reopenLastRally, setEndCause, sides, validatePoint } from '../core/match.js';
 import { getPlayer, rotationName } from '../core/rotation.js';
 import { actionCodes, isOpponentAttack, skipSuggestion, suggestNext } from '../core/events.js';
-import { createDraft, draftInput, suggestedActor, readyToRecord, restoreDraft, focusField, pickPlayer, toggleCollective, confirmBlockers } from '../core/action-draft.js';
+import { createDraft, draftInput, suggestedActor, readyToRecord, restoreDraft, toggleCollective, confirmBlockers } from '../core/action-draft.js';
 import { initConsole } from './console.js';
 import { formationRef } from '../tactics/revision.js';
 import { eventLabels, openEvent, openJournal, renderHistory } from './recording.js';
@@ -34,16 +39,27 @@ function notify(message) {
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => { notice.hidden = true; }, 4000);
 }
-function suggestedDraft() {
-  return createDraft(suggestNext(session.current.set).actions[0] ?? null);
+let presetConfig = presets();
+function presetContext() {
+  const { set, teams } = session.current;
+  const players = courtFor(session.current, 'home').map(({ player, post }) => ({ ...player, post }));
+  return { set, players, teamName: teams.home.name, roster: teams.home.players };
 }
+const prepare = draft => prepareDraft(draft, presetConfig, presetContext());
+const suggestedDraft = () => nextDraft(presetConfig, presetContext());
+let quickEdit = null;
+const lastEvent = () => session.current.set.events.at(-1);
+const keepObservations = () => hasInput(draft) || ['technique', 'quality', 'outcome'].some(k => draft.fieldSources?.[k] === 'MANUAL');
+const startField = () => firstField(draft, settings.profile, suggestion(), settings.skipFilled);
 const settings = preferences();
 let draft = suggestedDraft();
 let keyboardField;
-const suggestion = () => suggestedActor(draft, players, session.current.set);
+const suggestion = () => quickEdit ? null : Object.hasOwn(draft, 'suggestedActorId') ?
+  players.find(player => player.id === draft.suggestedActorId) ?? null : suggestedActor(draft, players, session.current.set);
 const focusConsole = () => byId('console').focus({ preventScroll: true });
 let displayedPlan = {};
 let pointLockUntil = 0;
+let resultLockUntil = 0;
 let phase = 'rotation';
 let book = null;
 let examples = null;
@@ -56,7 +72,7 @@ const library = createLibrary({
     const toggles = Object.fromEntries(['show-zones', 'show-paths', 'defense-zones'].map(id =>
       [id, byId(id).getAttribute('aria-pressed') === 'true']));
     return { session, reception: book, defense: defenseBook,
-      view: { phase, draft, keyboardField, toggles, playerKeys: byId('player-keys').checked, overrides: defenseUI.snapshot() } };
+      view: { phase, draft, keyboardField, ...(quickEdit ? { quickEdit } : {}), toggles, playerKeys: byId('player-keys').checked, overrides: defenseUI.snapshot() } };
   },
   restore: restoreMatch,
   reset: () => restoreMatch(createMatch(demo), initialBooks),
@@ -75,7 +91,7 @@ const courtInput = initCourtInput(byId('court'), {
 new ResizeObserver(courtInput.paint).observe(byId('court'));
 byId('player-keys').onchange = () => { renderCourt(); renderSelection(); saveView(); };
 const consoleUI = initConsole({
-  notify, settings, opponent: recordOpponent, update: updateDraft, select: chooseDraft, cancel: clearSelection, save: saveDraft,
+  notify, settings, opponent: recordOpponent, update: updateDraft, select: chooseDraft, cancel: clearSelection, save: saveDraft, submitResult,
   changeCause(value) {
     session = setEndCause(session, value);
     renderSelection();
@@ -188,7 +204,7 @@ const actionButtons = actions.map(({ id, label, shortcut: key }) => {
 
 function renderSelection() {
   const hint = suggestion();
-  keyboardField ??= firstField(draft, settings.profile, hint);
+  keyboardField ??= startField();
   courtInput.render(draft, players, markers, hint, session.current.set.winner);
   for (const button of actionButtons) {
     const type = button.dataset.action;
@@ -197,8 +213,8 @@ function renderSelection() {
     button.setAttribute('aria-keyshortcuts', keys.join(' '));
     button.setAttribute('aria-pressed', draft.teamId === 'home' && draft.actionType === type);
   }
-  for (const name of ['won', 'lost', 'undo', 'record']) {
-    const keys = settings.bindings[name];
+  for (const name of ['won', 'lost', 'undo', 'record', 'quick-edit']) {
+    const keys = settings.bindings[name === 'quick-edit' ? 'quickEdit' : name];
     byId(name).setAttribute('aria-keyshortcuts', keys.join(' '));
     byId(name).title = keys.map(displayKey).join(' / ');
   }
@@ -209,21 +225,25 @@ function renderSelection() {
       button.setAttribute('aria-keyshortcuts', keys.join(' '));
     }
   }
-  byId('skip').hidden = !draft.actionType || Boolean(session.current.set.winner);
-  const awaiting = !draft.actionType && suggestNext(session.current.set).state === 'OPPONENT_ATTACK';
-  consoleUI.render(draft, players, session.current.set, hint, keyboardField, awaiting);
+  byId('skip').hidden = Boolean(quickEdit) || !draft.actionType || Boolean(session.current.set.winner);
+  const awaiting = !draft.actionType && anticipateNext(session.current.set, presetConfig) && suggestNext(session.current.set).state === 'OPPONENT_ATTACK';
+  const accelerated = !quickEdit && draft.teamId === 'home' && draft.actionType === 'SET' &&
+    autoSaveEnabled(settings, presetConfig.general.SET);
+  consoleUI.render(draft, players, session.current.set, hint, keyboardField, awaiting, Boolean(quickEdit), accelerated);
 }
 
 function showSelection(selection, observed = false) {
+  if (observed) resultLockUntil = 0;
   const previous = draft;
   const priorField = keyboardField;
-  draft = selection.draft;
-  keyboardField = selection.field;
+  const next = quickEdit ? selection : refreshSelection(previous, selection, settings, presetConfig, presetContext());
+  draft = next.draft;
+  keyboardField = next.field;
   const secondary = fieldsFor(draft.actionType, draft.teamId).secondary;
-  if (secondary.includes(keyboardField)) consoleUI.showDetails(true);
+  if (secondary.includes(keyboardField) || (keyboardField === 'outcome' && draft.teamId === 'home' && !quickEdit)) consoleUI.showDetails(true);
   else if (secondary.includes(priorField)) consoleUI.showDetails(false);
   if (isOpponentAttack(previous) && previous.attackType !== draft.attackType) renderCourt();
-  if (observed && autoRecord(previous, draft, settings)) {
+  if (!quickEdit && observed && autoRecord(previous, draft, settings, presetConfig.general[draft.actionType])) {
     if (saveDraft()) return;
   }
   renderSelection();
@@ -249,8 +269,12 @@ function updateDraft(next, source) {
 }
 
 function replaceDraft(next) {
+  resultLockUntil = 0;
   consoleUI.close();
-  draft = next;
+  draft = prepare(next);
+  if (draft.actionType === 'SET' && draft.suggestedActorId && autoSaveEnabled(settings, presetConfig.general.SET)) {
+    draft = selectField(draft, 'recipient').draft;
+  }
   keyboardField = undefined;
   if (isOpponentAttack(draft)) displayPhase('defense');
   renderCourt();
@@ -285,8 +309,18 @@ function chooseDraft(next) {
 }
 
 function selectAction(type) {
+  if (quickEdit) {
+    if (lastEvent().teamId !== 'home') return;
+    if (type !== draft.actionType) {
+      draft = type === lastEvent().actionType ? correctionDraft(lastEvent()) : changeCorrectionType(lastEvent(), type);
+    }
+    consoleUI.close();
+    showSelection({ draft, field: draft.activeField });
+    return;
+  }
   if (draft.teamId === 'home' && draft.actionType === type) {
-    const field = firstField(draft, settings.profile, suggestion());
+    draft = { ...draft, fieldSources: { ...draft.fieldSources, actionType: 'MANUAL' } };
+    const field = startField();
     consoleUI.close();
     showSelection(selectField(draft, field));
     return;
@@ -318,23 +352,76 @@ function recordOpponent(type) {
 
 function saveDraft() {
   if (session.current.set.winner) return false;
+  if (quickEdit) return finishCorrection(true);
   const manual = forManualSave(draft, suggestion());
   if (!readyToRecord(manual)) {
     notify('Choisissez le joueur observé ou confirmez le joueur proposé.');
     return false;
   }
   try {
-    const next = logEvent(session, { ...draftInput(manual), ...displayedPlan });
-    changeRally(next, eventLabels[draft.actionType] + ' · Action enregistrée.');
-    focusConsole();
+    recordGesture(draftInput(manual));
     return true;
   } catch (error) { notify(error.message); return false; }
 }
 
+function recordGesture(event) {
+  const next = logEvent(session, { ...event, ...displayedPlan });
+  changeRally(next, eventLabels[event.actionType] + ' · Action enregistrée.');
+  focusConsole();
+}
+
+function submitResult(key, expectedDraft = draft) {
+  const now = performance.now();
+  if (expectedDraft !== draft || quickEdit || session.current.set.winner || now < pointLockUntil ||
+      !byId('extra-options').hidden || document.querySelector('dialog[open]')) return;
+  // The next gesture can put a different command under the same finger.
+  if (now < resultLockUntil) return;
+  if (draft.teamId !== 'home' || !ActionDefinitions[draft.actionType]?.quickResults[key]) return;
+  try {
+    const result = resultInput(forManualSave(draft, suggestion()), key);
+    if (result.winner) return scorePoint(result.winner, result.event);
+    recordGesture(result.event);
+    resultLockUntil = now + 350;
+  } catch (issue) { notify(issue.message); }
+}
+
+function beginCorrection() {
+  const event = lastEvent();
+  if (!event || quickEdit) return;
+  quickEdit = { eventId: event.eventId, draft, keyboardField };
+  draft = correctionDraft(event);
+  keyboardField = draft.activeField;
+  consoleUI.close();
+  renderMatch();
+  focusConsole();
+  saveView();
+}
+
+function finishCorrection(commit) {
+  const event = lastEvent();
+  if (event?.eventId !== quickEdit.eventId) return false;
+  let next;
+  try {
+    if (commit) next = correctEvent(session, event.eventId, correctionPatch(event, draft));
+  } catch (issue) { notify(issue.message); return false; }
+  ({ draft, keyboardField } = quickEdit);
+  quickEdit = null;
+  consoleUI.close();
+  if (commit) changeRally(next, 'Dernier geste corrigé.', keepObservations());
+  else {
+    renderMatch();
+    saveView();
+  }
+  focusConsole();
+  return true;
+}
+byId('quick-edit').onclick = beginCorrection;
+
 function editEvent(event) {
+  if (quickEdit) return;
   openEvent(session.current, event, fields => {
-    changeRally(correctEvent(session, event.eventId, fields), 'Action corrigée.', hasInput(draft));
-  }, () => changeRally(removeEvent(session, event.eventId), 'Action supprimée.', hasInput(draft)));
+    changeRally(correctEvent(session, event.eventId, fields), 'Action corrigée.', keepObservations());
+  }, () => changeRally(removeEvent(session, event.eventId), 'Action supprimée.', keepObservations()));
 }
 
 byId('skip').onclick = () => {
@@ -355,43 +442,71 @@ function renderRally() {
   byId('home-score').textContent = score.home;
   byId('away-score').textContent = score.away;
   byId('count').textContent = events.length;
-  byId('undo').disabled = session.previous.length === 0;
+  byId('quick-edit').hidden = !events.length || Boolean(quickEdit);
+  byId('undo').disabled = Boolean(quickEdit) || session.previous.length === 0;
+  byId('setup').disabled = byId('journal').disabled = Boolean(quickEdit);
+  byId('history').inert = Boolean(quickEdit);
+  for (const id of ['won', 'lost']) byId(id).disabled = Boolean(quickEdit || winner);
+  if (quickEdit && draft.teamId === 'away') for (const item of actionButtons) item.disabled = true;
   byId('empty').hidden = events.length > 0;
   byId('reopen').hidden = session.previous.at(-1)?.type !== 'point';
   renderHistory(byId('history'), session.current, editEvent);
 }
 
 function clearSelection() {
+  if (quickEdit) return finishCorrection(false);
   replaceDraft(createDraft());
 }
 
-function changeRally(next, message, keepDraft = false) {
+function changeRally(next, message, keepDraft = false, restoreInput = null) {
   if (session === next) return;
+  resultLockUntil = 0;
+  const previousEvents = session.current.set.events;
   const replacing = session.current.teams !== next.current.teams;
   const start = replacing && session.previous.length > 0;
   if (replacing) defenseUI.reset();
   if (replacing) pointLockUntil = 0;
   session = next;
   consoleUI.close();
-  if (!keepDraft) {
+  if (restoreInput) {
+    draft = restoreDraft(restoreInput.draft);
+    keyboardField = restoreInput.keyboardField;
+    const { secondary } = fieldsFor(draft.actionType, draft.teamId);
+    if (secondary.includes(keyboardField) || keyboardField === 'outcome') consoleUI.showDetails(true);
+  } else if (!keepDraft) {
     draft = suggestedDraft();
     keyboardField = undefined;
+  } else {
+    const priorHint = draft.suggestedActorId;
+    draft = prepare(draft);
+    if (priorHint && !draft.actorId && !draft.suggestedActorId) {
+      draft = selectField(draft, 'actor').draft;
+      keyboardField = 'actor';
+    }
   }
   byId('notice').hidden = true;
   renderMatch();
   library.save({ start });
+  const events = next.previous.at(-1)?.type === 'point' ? next.current.set.rallies.at(-1).events : next.current.set.events;
+  const warning = events.findIndex((event, i) => {
+    const issue = conflictMessage(event, events[i + 1]);
+    return issue && (event.eventId !== previousEvents[i]?.eventId ||
+      issue !== conflictMessage(previousEvents[i], previousEvents[i + 1]));
+  });
+  if (warning >= 0) notify('Geste ' + (warning + 1) + ' · ' + conflictMessage(events[warning], events[warning + 1]));
   announce(message);
 }
 
-function scorePoint(winner) {
+function scorePoint(winner, resultEvent = null) {
   if (performance.now() < pointLockUntil || session.current.set.winner || byId('pending').open) return;
   const message = winner === 'home' ? 'Point gagné' : 'Point perdu';
   const command = { rallyId: session.current.set.rallyId, winner, tacticalVersion: displayedPlan.tacticalVersion };
+  const inputBefore = { draft, keyboardField };
   const manual = forManualSave(draft, suggestion());
   function applyPoint(include, confirmReturn = false) {
     try {
-      const finalEvent = include ? { ...draftInput(manual), ...displayedPlan } : null;
-      const next = validatePoint(session, { ...command, finalEvent, confirmReturn });
+      const finalEvent = include ? { ...(resultEvent ?? draftInput(manual)), ...displayedPlan } : null;
+      const next = validatePoint(session, { ...command, finalEvent, confirmReturn, inputBefore: include ? inputBefore : null });
       if (next === session) return;
       pointLockUntil = performance.now() + 500;
       changeRally(next, message + '.');
@@ -401,6 +516,7 @@ function scorePoint(winner) {
       else notify(error.message);
     }
   }
+  if (resultEvent) return applyPoint(true);
   const decision = pointDecision(draft, settings.pointPolicy);
   if (decision === 'POINT' || decision === 'INCLUDE') return applyPoint(decision === 'INCLUDE');
   const complete = readyToRecord(manual);
@@ -423,7 +539,10 @@ byId('lost').onclick = () => scorePoint('away');
 byId('undo').onclick = () => {
   const previous = session.previous.at(-1);
   if (!previous) return;
-  const undoLast = () => { pointLockUntil = 0; changeRally(undo(session), 'Dernière saisie annulée.', hasInput(draft)); };
+  const undoLast = () => {
+    pointLockUntil = 0;
+    changeRally(undo(session), 'Dernière saisie annulée.', hasInput(draft), previous.inputBefore);
+  };
   if (hasInput(draft) && ['point', 'set', 'libero', 'substitution'].includes(previous.type)) {
     askDraft({ title: 'Annuler la transition précédente', message: 'La composition ou l’échange va changer.',
       discardLabel: 'Abandonner le brouillon et annuler', discard: () => { draft = createDraft(); undoLast(); } });
@@ -449,7 +568,9 @@ function displayPhase(id) {
 }
 function restoreMatch(next, tactics, view = {}) {
   session = next;
+  quickEdit = view.quickEdit ?? null;
   pointLockUntil = 0;
+  resultLockUntil = 0;
   book = tactics.reception ?? (examples && currentExamples());
   defenseBook = tactics.defense ?? defenseDefaults;
   adaptedLineup = tactics.reception ? next.current.set.rotations.home.lineup.starters : null;
@@ -518,17 +639,23 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 listenForCommands(settings, courtInput.moveCursor, id => {
+  if (id === 'quickEdit') return beginCorrection();
+  if (quickEdit && (['undo', 'won', 'lost'].includes(id) || id.startsWith('away:'))) {
+    notify('Validez ou annulez la correction en cours.');
+    return;
+  }
   if (id === 'undo') return byId('undo').click();
   if (id === 'exit') { byId('help').focus(); return; }
   if (session.current.set.winner) return false;
   if (Object.hasOwn(ActionDefinitions, id)) return selectAction(id);
   if (id.startsWith('away:')) return recordOpponent(id.slice(5));
+  if (id.startsWith('result:')) return submitResult(id.slice(7));
   if (id === 'won' || id === 'lost') return byId(id).click();
   if (id === 'cancel') return clearSelection();
   if (!draft.actionType || !byId('extra-options').hidden) return false;
   try {
     if (id === 'record') { saveDraft(); return; }
-    if (id === 'accept' && suggestion()) return updateDraft(pickPlayer(focusField(draft, 'actor'), suggestion().id), 'actor');
+    if (id === 'accept' && suggestion()) return updateDraft(acceptActor(draft, suggestion()), 'actor');
     if (id === 'complete' && draft.actionType === 'BLOCK') return updateDraft(confirmBlockers(draft));
     if (id === 'collective' && draft.actionType === 'FAULT') return updateDraft(toggleCollective(draft));
     if (id === 'details') {
@@ -575,6 +702,9 @@ async function loadPlans() {
   initialBooks = await library.init();
   try { Object.assign(settings, preferences(await library.keyboardPreferences())); }
   catch { notify('Réglages clavier indisponibles. Utilisation des touches par défaut.'); }
+  try { presetConfig = presets(await library.presetPreferences()); }
+  catch { notify('Presets indisponibles. Utilisation des réglages initiaux.'); }
+  draft = suggestedDraft();
   initKeyboardHelp(settings, settingsChanged);
   keyboardField = undefined;
   book = initialBooks.reception ?? book;
@@ -595,6 +725,26 @@ async function loadPlans() {
       initialBooks[key] = saved;
     },
     onReturn: () => { renderCourt(); renderSelection(); },
+  });
+  initPresetsPage({
+    getConfig: () => presetConfig, getContext: presetContext, getAction: () => draft.actionType,
+    async save(config) {
+      try { await library.presetPreferences(config); }
+      catch { notify('Presets appliqués pour cette session seulement. Stockage local indisponible.'); }
+      presetConfig = config;
+      if (!quickEdit) {
+        draft = prepare(draft);
+        if (!draft.actorId && ['SET', 'SERVICE', 'ATTACK'].includes(draft.actionType) && draft.teamId === 'home') {
+          if (!draft.suggestedActorId) draft = selectField(draft, 'actor').draft;
+          else if (draft.actionType === 'SET' && autoSaveEnabled(settings, config.general.SET)) {
+            draft = selectField(draft, 'recipient').draft;
+          }
+        }
+        if (!hasInput(draft)) keyboardField = undefined;
+      }
+      renderSelection();
+      saveView();
+    },
   });
   library.route();
   renderCourt();

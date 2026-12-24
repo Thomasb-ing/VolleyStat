@@ -1,3 +1,6 @@
+import { reconcilePlay } from './continuity.js';
+import { reviseDerivedGrade } from './results.js';
+import { eventSources } from './field-sources.js';
 import { spatialFields, reviseSpatial } from './spatial.js';
 import { actionOutcomes, qualityScale } from '../../data/notation.js';
 import { techniques } from '../../data/techniques.js';
@@ -11,6 +14,9 @@ import { onCourt, requireValid } from './rotation.js';
 /** @typedef {{tacticalFormationId:string|null, tacticalVersion:string|null}} FormationRef */
 /**
  * @typedef {object} GameEvent
+ * @property {import("./presets.js").FieldSources} [fieldSources] Omitted on historical events.
+ * @property {1} [contextVersion] Opt in to adjacency analysis on replay.
+ * @property {import('./continuity.js').Continuation} [continuation]
  * @property {string} eventId
  * @property {string} rallyId
  * @property {number} sequenceIndex Zero-based in this rally.
@@ -157,11 +163,22 @@ export function buildEvent(state, input, identity, { replay = false, previous } 
     value => Number.isFinite(value) && value >= 0 && value <= 9), 'Indiquez X et Y entre 0 et 9 m.');
   requireValid(isOpponentAttack(input) || (landingZone === null && touchedBy === null), 'Observation réservée au retour adverse.');
   if (touchedBy !== null) findMember(state, 'home', touchedBy);
-  return { eventId: identity.eventId, timestamp: identity.timestamp, sequenceIndex: identity.sequenceIndex,
+  const event = { eventId: identity.eventId, timestamp: identity.timestamp, sequenceIndex: identity.sequenceIndex,
     rallyId: state.set.rallyId, teamId, playerId, actionType, rotationalPosition: member?.post ?? null,
     tacticalRole: member?.player.role ?? null, tacticalFormationId, tacticalVersion,
     originZone, targetZone, observedPosition: observedPosition && { x: observedPosition.x, y: observedPosition.y },
     quality, outcome, attackType, landingZone, touchedBy, contactEventId: null, ...details };
+  if (previous?.contextVersion === 1 || (!previous && (!replay || input.contextVersion === 1))) event.contextVersion = 1;
+  Object.assign(event, eventSources(input, event, replay ? null : previous));
+  if (previous && !replay) reviseDerivedGrade(previous, event);
+  // A correction may itself have created the first link to an already logged next event.
+  const link = replay && previous ? input.continuation : previous?.continuation;
+  if (link && event.fieldSources?.outcome === 'DERIVED' && outcome === 'IN_PLAY') {
+    requireValid(typeof link.eventId === 'string' && [null, 'GENERAL', 'INDIVIDUAL', 'CONTEXT'].includes(link.preset),
+      'Provenance du résultat incorrecte.');
+    event.continuation = { eventId: link.eventId, preset: link.preset };
+  }
+  return event;
 }
 
 /** Keep the compact projection used by the existing tactics UI. @param {GameEvent} event */
@@ -181,14 +198,24 @@ export function contactPlayer(event) {
   return event.blockTouchId ?? (event.blockerIds ? null : event.playerId);
 }
 
+function linkedContact(attack, touchedBy, contactEventId) {
+  const next = { ...attack, touchedBy, contactEventId };
+  if (attack.fieldSources) {
+    next.fieldSources = { ...attack.fieldSources };
+    if (touchedBy) next.fieldSources.touchedBy = 'DERIVED';
+    else delete next.fieldSources.touchedBy;
+  }
+  return next;
+}
+
 /** @param {GameEvent[]} events @param {GameEvent} event */
 export function appendEvent(events, event) {
   const result = [...events, event];
   const last = events.at(-1);
   if (last && isOpponentAttack(last) && !last.touchedBy && event.teamId === 'home' && contactPlayer(event)) {
-    result[events.length - 1] = { ...last, touchedBy: contactPlayer(event), contactEventId: event.eventId };
+    result[events.length - 1] = linkedContact(last, contactPlayer(event), event.eventId);
   }
-  return result;
+  return reconcilePlay(result, events.length);
 }
 
 /** Correct or remove one event. Manual contacts never follow a subsequent edit.
@@ -232,14 +259,15 @@ export function reviseEvents(state, eventId, patch, replay = false) {
     if (isOpponentAttack(updated) && !Object.hasOwn(patch, 'touchedBy')) updated.contactEventId = old.contactEventId;
     revised[index] = updated;
   }
-  return revised.map((event, sequenceIndex) => {
+  const linked = revised.map((event, sequenceIndex) => {
     if (event.contactEventId === eventId) {
       const replacement = patch && revised[index];
       const touchedBy = replacement?.teamId === 'home' ? contactPlayer(replacement) : null;
-      return { ...event, touchedBy, contactEventId: touchedBy ? eventId : null };
+      return linkedContact(event, touchedBy, touchedBy ? eventId : null);
     }
     return event.sequenceIndex === sequenceIndex ? event : { ...event, sequenceIndex };
   });
+  return reconcilePlay(linked, index);
 }
 
 /** Advisory state machine. Only explicit observations enter the log.

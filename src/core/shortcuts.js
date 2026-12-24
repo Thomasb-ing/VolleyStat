@@ -9,7 +9,12 @@ export const commands = [
   ...['OUTSIDE_4', 'OPPOSITE_2', 'MIDDLE_3', 'PIPE'].map((origin, i) =>
     command('away:' + origin, 'Adversaire · ' + opponentOrigins[origin], 'Alt+' + '4236'[i], 'VBNM'[i])),
   command('won', 'Point gagné', '+', 'G'), command('lost', 'Point perdu', '*', 'L'),
+  command('result:win', 'Geste gagnant et point gagné', 'W'),
+  command('result:loss', 'Faute ou défense ratée et point perdu', 'Z'),
+  command('result:play', 'Ballon en jeu et enregistrement', 'K'),
+  command('result:other', 'Contrée perdante, défense exploitable ou contre ralenti', 'Shift+K'),
   command('record', 'Enregistrer', 'Enter'), command('cancel', 'Annuler le brouillon', 'Escape'),
+  command('quickEdit', 'Corriger le dernier geste', 'F4'),
   command('undo', 'Annuler la dernière saisie', 'Ctrl+Z', 'Meta+Z'),
   command('next', 'Champ suivant', 'Tab'), command('previous', 'Champ précédent', 'Shift+Tab'),
   command('clear', 'Effacer la valeur', '-', 'Delete'), command('exit', 'Quitter le parcours', 'F8'),
@@ -75,7 +80,20 @@ export function validateBindings(bindings) {
 /** @returns {Preferences} */
 export function preferences(saved = {}) {
   const profile = Object.hasOwn(profiles, saved.profile) ? saved.profile : defaults.profile;
-  const bindings = validateBindings({ ...defaultBindings, ...saved.bindings });
-  return { profile, bindings, advance: saved.advance !== false, autoSave: saved.autoSave === true,
+  const bindings = { ...defaultBindings, ...saved.bindings };
+  // Keep old custom keys when a newly introduced result command uses the same key.
+  const used = new Set(Object.values(bindings).flat());
+  for (const { id, keys } of commands) {
+    if (!id.startsWith('result:') || saved.bindings?.[id]) continue;
+    if (Object.values(saved.bindings ?? {}).some(list => Array.isArray(list) && list.includes(keys[0]))) {
+      const free = [...'WZKQERTYUIOPASDFGHJLXCVBNM'].map(k => 'Shift+' + k).find(k => !used.has(k));
+      if (free) {
+        bindings[id] = [free];
+        used.add(free);
+      }
+    }
+  }
+  validateBindings(bindings);
+  return { profile, bindings, advance: saved.advance !== false, skipFilled: saved.skipFilled === true, autoSave: saved.autoSave === true,
     pointPolicy: saved.pointPolicy === 'INCLUDE' ? 'INCLUDE' : 'ASK' };
 }

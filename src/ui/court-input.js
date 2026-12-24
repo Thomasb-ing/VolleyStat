@@ -136,7 +136,7 @@ export function initCourtInput(svg, { update, notify, announce, out, erase }) {
       marker.classList.toggle('recipient', recipient);
       marker.classList.toggle('participant', participant);
       marker.classList.toggle('contact', contact);
-      marker.classList.toggle('suggested', suggestion?.id === id && mode === 'SELECT_ACTOR');
+      marker.classList.toggle('suggested', suggestion?.id === id);
     });
     out.hidden = mode !== 'SELECT_DESTINATION';
     erase.hidden = !spatial || !(draft.activeField === 'landing' ? draft.landingZone : draft[draft.activeField]);
